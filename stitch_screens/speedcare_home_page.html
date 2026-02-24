@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Speedcare Home Page - NDIS Provider</title>
+<!-- Google Fonts: Lexend -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00509d",
+                        "primary-dark": "#003f88",
+                        "primary-deep": "#00296b",
+                        "accent-gold": "#ffd500",
+                        "accent-yellow": "#fdc500",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        :root {
+            --imperial-blue: #00296b;
+            --french-blue: #003f88;
+            --steel-azure: #00509d;
+            --school-bus-yellow: #fdc500;
+            --gold: #ffd500;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-primary-deep font-display text-slate-900 dark:text-slate-100 transition-colors duration-200">
+<!-- Header Navigation -->
+<header class="sticky top-0 z-50 w-full bg-white/90 dark:bg-primary-deep/90 backdrop-blur-md border-b border-slate-200 dark:border-primary-dark">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-20">
+<!-- Logo -->
+<div class="flex items-center gap-2">
+<div class="bg-primary p-2 rounded-lg">
+<span class="material-symbols-outlined text-white text-2xl">database</span>
+</div>
+<span class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Speedcare Services</span>
+</div>
+<!-- Nav Links -->
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-sm font-medium text-primary border-b-2 border-primary py-1" href="#">Home</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors py-1" href="#">About Us</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors py-1" href="#">Services</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors py-1" href="#">NDIS Info</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary transition-colors py-1" href="#">Careers</a>
+</nav>
+<!-- CTA -->
+<div class="flex items-center gap-4">
+<button class="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-lg text-sm font-bold tracking-wide transition-all shadow-lg shadow-primary/20">
+                        Contact Us
+                    </button>
+</div>
+</div>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative bg-white dark:bg-background-dark overflow-hidden py-16 lg:py-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div class="space-y-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+                        Registered NDIS Provider
+                    </div>
+<h1 class="text-5xl lg:text-6xl font-black text-slate-900 dark:text-slate-100 leading-[1.1] tracking-tight">
+                        Welcome To <br/><span class="text-primary">Speed Care Services</span>
+</h1>
+<p class="text-lg text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
+                        Empowering NDIS participants with professional, systematic, and passionate care tailored to your unique journey. We provide support that respects your independence and celebrates your progress.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 pt-4">
+<button class="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-lg text-base font-bold transition-all shadow-xl shadow-primary/25">
+                            Our Services
+                        </button>
+<button class="bg-accent-yellow/10 hover:bg-accent-yellow/20 text-accent-yellow px-8 py-4 rounded-lg text-base font-bold transition-all border border-accent-yellow/20">
+                            Learn More
+                        </button>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -top-4 -right-4 w-72 h-72 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-4 -left-4 w-72 h-72 bg-accent-teal/10 rounded-full blur-3xl"></div>
+<div class="relative rounded-2xl overflow-hidden shadow-2xl border-8 border-white dark:border-primary-dark">
+<img alt="Healthcare professional interacting with a patient" class="w-full h-auto object-cover aspect-[4/3]" data-alt="Healthcare provider smiling at elderly client" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXmpJYY8DESsUkeVXEmIOvj-nMdBJKPAdvtEZDO_AMJ4WHm-nJg09JAIoiscxWzUrF77CyuLSpLThgXHx6RiZ3R1A1R7MYH70WFGSlgGBSuL1Uu12JumfCmEx6SCnnQtutI3xRZzT6pR-jY1SIDcli6kuUWa7PU2BQVw42SNNTvC0Y5iK9ouIIWxEFF9NZEyA8fGrShYfuCHEKVhi22e62WUucgK-EGLLT5O7SCxhiEprtiS-gHDLngCTtfLVa4pHWO3Zk8yskNvg"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SPEED Values Section -->
+<section class="py-20 bg-primary-deep/5 dark:bg-primary-deep/50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
+<h2 class="text-sm font-bold text-accent-gold uppercase tracking-[0.2em] mb-4">Core Principles</h2>
+<h3 class="text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tight">Our SPEED Values</h3>
+</div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
+<!-- S -->
+<div class="bg-white dark:bg-background-dark p-8 rounded-xl shadow-sm border border-slate-200 dark:border-primary-dark hover:border-primary transition-colors group">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">settings</span>
+</div>
+<h4 class="text-xl font-bold mb-3 text-slate-900 dark:text-slate-100">Systematic</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Structured and reliable care plans designed for consistency and individual success.</p>
+</div>
+<!-- P -->
+<div class="bg-white dark:bg-background-dark p-8 rounded-xl shadow-sm border border-slate-200 dark:border-primary-dark hover:border-primary transition-colors group">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<h4 class="text-xl font-bold mb-3 text-slate-900 dark:text-slate-100">Passionate</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Heartfelt dedication from a team that truly cares about your well-being.</p>
+</div>
+<!-- E -->
+<div class="bg-white dark:bg-background-dark p-8 rounded-xl shadow-sm border border-slate-200 dark:border-primary-dark hover:border-primary transition-colors group">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<h4 class="text-xl font-bold mb-3 text-slate-900 dark:text-slate-100">Empower</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Building your confidence and independence to achieve your goals.</p>
+</div>
+<!-- E -->
+<div class="bg-white dark:bg-background-dark p-8 rounded-xl shadow-sm border border-slate-200 dark:border-primary-dark hover:border-primary transition-colors group">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">timer</span>
+</div>
+<h4 class="text-xl font-bold mb-3 text-slate-900 dark:text-slate-100">Efficient</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Timely and responsive support delivery that respects your schedule.</p>
+</div>
+<!-- D -->
+<div class="bg-white dark:bg-background-dark p-8 rounded-xl shadow-sm border border-slate-200 dark:border-primary-dark hover:border-primary transition-colors group">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<h4 class="text-xl font-bold mb-3 text-slate-900 dark:text-slate-100 leading-tight">Deliver Standards</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Committed to clinical excellence and the highest quality standards.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- NDIS Services Grid -->
+<section class="py-24 bg-white dark:bg-background-dark">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row justify-between items-end gap-6 mb-16">
+<div class="max-w-2xl">
+<h2 class="text-sm font-bold text-primary uppercase tracking-[0.2em] mb-4">Our Expertise</h2>
+<h3 class="text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tight">Professional NDIS Services</h3>
+</div>
+<button class="text-primary font-bold flex items-center gap-2 group border-b-2 border-transparent hover:border-primary transition-all">
+                    View All Services <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Support Coordination -->
+<div class="bg-white dark:bg-primary-deep p-8 rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-primary-dark transition-transform hover:-translate-y-2">
+<div class="text-accent-yellow mb-6">
+<span class="material-symbols-outlined text-4xl">account_tree</span>
+</div>
+<h4 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">Support Coordination</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Navigating your NDIS plan and connecting you with the best available providers.</p>
+</div>
+<!-- Daily Tasks -->
+<div class="bg-white dark:bg-primary-deep p-8 rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-primary-dark transition-transform hover:-translate-y-2">
+<div class="text-accent-yellow mb-6">
+<span class="material-symbols-outlined text-4xl">home</span>
+</div>
+<h4 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">Daily Living Tasks</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Personal care and household tasks to help you maintain independence at home.</p>
+</div>
+<!-- Community Participation -->
+<div class="bg-white dark:bg-primary-deep p-8 rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-primary-dark transition-transform hover:-translate-y-2">
+<div class="text-accent-yellow mb-6">
+<span class="material-symbols-outlined text-4xl">groups</span>
+</div>
+<h4 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">Community Participation</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Engaging in social, recreational, and educational activities in your community.</p>
+</div>
+<!-- Therapeutic Support -->
+<div class="bg-white dark:bg-primary-deep p-8 rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-primary-dark transition-transform hover:-translate-y-2">
+<div class="text-accent-yellow mb-6">
+<span class="material-symbols-outlined text-4xl">health_and_safety</span>
+</div>
+<h4 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">Therapeutic Support</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Specialized therapies designed to improve mobility, communication, and well-being.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Mission & Vision Section -->
+<section class="py-24 bg-primary-deep/5 dark:bg-primary-deep/50 border-y border-slate-200 dark:border-primary-dark">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-2 gap-16">
+<div class="space-y-6">
+<div class="flex items-center gap-4 text-primary">
+<span class="material-symbols-outlined text-3xl">flag</span>
+<h3 class="text-3xl font-black tracking-tight text-slate-900 dark:text-slate-100">Our Mission</h3>
+</div>
+<p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+                        To provide exceptional disability support services that enhance quality of life and foster a sense of belonging. We aim to break barriers and create opportunities for every participant to thrive in their community.
+                    </p>
+<ul class="space-y-4">
+<li class="flex gap-3 text-slate-700 dark:text-slate-300">
+<span class="material-symbols-outlined text-accent-gold font-bold">check_circle</span>
+<span>Promoting inclusive environments for all individuals.</span>
+</li>
+<li class="flex gap-3 text-slate-700 dark:text-slate-300">
+<span class="material-symbols-outlined text-accent-gold font-bold">check_circle</span>
+<span>Ensuring clinical safety and person-centered planning.</span>
+</li>
+</ul>
+</div>
+<div class="space-y-6">
+<div class="flex items-center gap-4 text-accent-gold">
+<span class="material-symbols-outlined text-3xl">visibility</span>
+<h3 class="text-3xl font-black tracking-tight text-slate-900 dark:text-slate-100">Our Vision</h3>
+</div>
+<p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+                        To be the leading NDIS provider recognized for excellence, innovation, and unwavering commitment to the rights and dignity of people with disabilities across Australia.
+                    </p>
+<div class="p-6 bg-white dark:bg-background-dark rounded-xl border border-slate-200 dark:border-primary-dark shadow-sm">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary text-4xl">format_quote</span>
+<p class="italic text-slate-600 dark:text-slate-400">
+                                "Our goal is simple: to make every day better for our participants through meaningful connections and reliable care."
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Share Your Cares CTA Section -->
+<section class="py-20 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary dark:bg-blue-900"></div>
+<div class="absolute right-0 top-0 w-1/3 h-full bg-accent-yellow/10 skew-x-12 transform translate-x-1/2"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+<h2 class="text-4xl md:text-5xl font-black text-white tracking-tight mb-8">Share Your Cares With Us</h2>
+<p class="text-accent-gold text-lg max-w-2xl mx-auto mb-12">
+                We're here to listen and provide the support you need. Contact us today for a free consultation about your NDIS journey.
+            </p>
+<div class="flex flex-col sm:flex-row justify-center gap-6">
+<button class="bg-white text-primary hover:bg-accent-gold px-10 py-4 rounded-lg font-black text-lg transition-all shadow-xl">
+                    Get Started Now
+                </button>
+<button class="bg-accent-yellow text-primary-deep hover:bg-accent-gold px-10 py-4 rounded-lg font-black text-lg transition-all shadow-xl">
+                    Call 1800-SPEED
+                </button>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-primary-deep text-slate-300 py-16">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+<!-- Brand -->
+<div class="space-y-6">
+<div class="flex items-center gap-2">
+<div class="bg-primary p-1.5 rounded">
+<span class="material-symbols-outlined text-white text-xl">database</span>
+</div>
+<span class="text-xl font-bold text-white tracking-tight">Speedcare Services</span>
+</div>
+<p class="text-sm leading-relaxed text-slate-400">
+                        A registered NDIS provider committed to providing high-quality support services for individuals living with disability.
+                    </p>
+<div class="space-y-2 text-xs text-slate-500 uppercase font-bold tracking-widest">
+<p>ABN: 12 345 678 901</p>
+<p>ACN: 654 321 098</p>
+</div>
+</div>
+<!-- Quick Links -->
+<div>
+<h4 class="text-white font-bold mb-6">Quick Links</h4>
+<ul class="space-y-4 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">About Our Team</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Our NDIS Services</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">NDIS Pricing Guide</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Participant Handbook</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact Support</a></li>
+</ul>
+</div>
+<!-- Services -->
+<div>
+<h4 class="text-white font-bold mb-6">Support Types</h4>
+<ul class="space-y-4 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Community Nursing</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">SDA/SIL Housing</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Life Skills Training</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Youth Programs</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">In-Home Care</a></li>
+</ul>
+</div>
+<!-- Contact & Social -->
+<div class="space-y-6">
+<h4 class="text-white font-bold mb-6">Connect</h4>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<span class="text-sm">123 Health Street, Sydney, NSW</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">mail</span>
+<span class="text-sm">info@speedcareservices.com.au</span>
+</div>
+<div class="flex gap-4 pt-4">
+<a class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-all" href="#">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1V12h3l-.5 3H13v6.8c4.56-.93 8-4.96 8-9.8z"></path></svg>
+</a>
+<a class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-all" href="#">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+</a>
+</div>
+</div>
+</div>
+<!-- Bottom Footer -->
+<div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="text-xs text-slate-500">© 2024 Speedcare Services. All rights reserved.</p>
+<div class="flex gap-8 items-center">
+<div class="flex items-center gap-2 grayscale opacity-50">
+<img alt="NDIS Badge" class="h-10 w-auto" data-alt="Official NDIS Registered Provider Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATgmNn8VciZbrL5xz3DntaNVcN_hTHdWTUY_r176NloDRWqvNRBqGamWU6ygZlvYJrBA2W6L6KLuuY2cb3-7A5dkxDNyS14RCnidtmX4hWAmVYhO0qP_98FISCbbC11_tv26ShpZSUlKAn9Yj4OvZ-Q2IbrvMtR-aCDf0g8hahmUa8fOBSIV63QMxil8BHdPuPh4PY-jRh7FQLyJcHq1vHm4wCW-CJMdRUzskY07OHCNK-IbZl3lxSbMuX7eJTlaqqvSYZXN93PuM"/>
+</div>
+<div class="flex gap-6 text-xs text-slate-500">
+<a class="hover:text-slate-300" href="#">Privacy Policy</a>
+<a class="hover:text-slate-300" href="#">Terms of Use</a>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
