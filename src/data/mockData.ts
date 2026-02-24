@@ -1,28 +1,28 @@
-// Speedcare Services - Mock Data
+// Spedcare Services - Mock Data
 // Extracted from Stitch HTML designs
 
 export const siteConfig = {
-  name: "Speedcare Services",
+  name: "Spedcare Services",
   tagline: "Registered NDIS Provider",
   description: "Professional NDIS providers dedicated to delivering excellence in care and community support.",
   contact: {
-    phone: "1800-SPEEDCARE",
-    email: "info@speedcare.com.au",
-    address: "123 Care Avenue, Suite 400, Sydney NSW 2000",
+    phone: "1800-SPEDCARE",
+    email: "info@spedcare.com.au",
+    address: "88 Wellness Boulevard, Suite 200, Melbourne VIC 3000",
     melbourne: {
-      address: "123 Health St, Melbourne VIC 3000",
-      phone: "(03) 9876 5432"
+      address: "88 Wellness Boulevard, Melbourne VIC 3000",
+      phone: "(03) 9123 4567"
     },
     sydney: {
-      address: "456 Care Ave, Sydney NSW 2000",
-      phone: "(02) 8765 4321"
+      address: "42 Harmony Street, Sydney NSW 2000",
+      phone: "(02) 9234 5678"
     },
-    hours: "Mon-Fri, 9am - 5pm"
+    hours: "Mon-Fri, 8am - 6pm"
   },
   registration: {
-    abn: "12 345 678 901",
-    acn: "654 321 098",
-    providerNumber: "4050001234"
+    abn: "98 765 432 109",
+    acn: "987 654 321",
+    providerNumber: "4050087654"
   },
   social: {
     facebook: "#",
@@ -65,7 +65,7 @@ export const navigation = {
 export const homePage = {
   hero: {
     badge: "Registered NDIS Provider",
-    headline: "Welcome To Speed Care Services",
+    headline: "Welcome To Spedcare Services",
     subheadline: "Empowering NDIS participants with professional, systematic, and passionate care tailored to your unique journey. We provide support that respects your independence and celebrates your progress.",
     ctaPrimary: "Our Services",
     ctaSecondary: "Learn More",
@@ -154,7 +154,7 @@ export const homePage = {
     headline: "Share Your Cares With Us",
     subheadline: "We're here to listen and provide the support you need. Contact us today for a free consultation about your NDIS journey.",
     primary: "Get Started Now",
-    secondary: "Call 1800-SPEED"
+    secondary: "Call 1800-SPED"
   }
 } as const;
 
@@ -172,7 +172,7 @@ export const aboutPage = {
     tag: "Our Story",
     title: "Collaboration and Community: How We Started",
     paragraphs: [
-      "Speedcare Services was founded on the principle of providing high-quality, accessible care to NDIS participants. Our journey began with a simple observation: the community needed more than just clinical assistance; it needed true connection and empowerment.",
+      "Spedcare Services was founded on the principle of providing high-quality, accessible care to NDIS participants. Our journey began with a simple observation: the community needed more than just clinical assistance; it needed true connection and empowerment.",
       "Over the years, we have grown from a small passionate team to a trusted NDIS provider, but our core mission remains unchanged. We believe that every individual deserves to live a life of dignity, choice, and active community participation."
     ],
     quote: "Our success is measured by the smiles and independence of those we support every single day.",
@@ -203,16 +203,16 @@ export const aboutPage = {
     ]
   },
   team: {
-    title: "Meet the Heart of Speedcare",
+    title: "Meet the Heart of Spedcare",
     subtitle: "Dedicated professionals committed to your well-being and growth.",
     members: [
       {
         name: "Sarah Henderson",
         role: "Founder & Managing Director",
-        bio: "With over 15 years in disability services, Sarah founded Speedcare to bridge the gap in personalized support.",
+        bio: "With over 15 years in disability services, Sarah founded Spedcare to bridge the gap in personalized support.",
         image: {
           src: "https://lh3.googleusercontent.com/aida-public/AB6AXuAf-bXIwjqJPSENq4ke4MBL-uC1iN3w63q_x_Nv9oZUPGyrtwPx1rKSXep7tVZgEhA706OakX5ngdfJrwmEx2hITKbw_NfilP3iKNNu8z44bUBMUcQx6A842Pq9DeBKY7qhOV_oDI3F_Dj5S5WeUCbUrDbjwMJ9n_dwxp2vZYIOFr7X6-I1rEWvCY4_JKwjaePc4jxD67uHH8cYXZ3M4ajdDqrG9Hr-IhFXgWbvfuDlq4uru_A1UiSXLnyCaZiQeYrsd2SL6wB6Q6A",
-          alt: "Professional portrait of the founder of Speedcare"
+          alt: "Professional portrait of the founder of Spedcare"
         }
       },
       {
@@ -246,7 +246,7 @@ export const servicesPage = {
   hero: {
     badge: "Empowering Your Independence",
     title: "Compassionate NDIS Support Tailored to You",
-    description: "At Speedcare Services, we believe everyone deserves to live a full and independent life. Our team of professionals partners with you to provide the specialized care and skills development you need to thrive.",
+    description: "At Spedcare Services, we believe everyone deserves to live a full and independent life. Our team of professionals partners with you to provide the specialized care and skills development you need to thrive.",
     ctaPrimary: "View Our Programs",
     ctaSecondary: "Free Consultation",
     image: {
@@ -330,7 +330,7 @@ export const servicesPage = {
   },
   categories: {
     title: "NDIS Support Categories",
-    subtitle: "Speedcare Services is registered to provide supports under several NDIS registration groups:",
+    subtitle: "Spedcare Services is registered to provide supports under several NDIS registration groups:",
     items: [
       {
         title: "Core Supports",
@@ -353,13 +353,13 @@ export const servicesPage = {
     primary: "Request a Callback",
     secondary: "Find a Local Office",
     phone: "1800 123 456",
-    email: "hello@speedcare.com.au"
+    email: "hello@spedcare.com.au"
   }
 } as const;
 
 export const contactPage = {
   hero: {
-    title: "Contact Speedcare Services",
+    title: "Contact Spedcare Services",
     description: "We're here to support your NDIS journey with professional and warm healthcare services. Reach out to our team for personalized assistance."
   },
   form: {
@@ -378,15 +378,15 @@ export const contactPage = {
     {
       city: "Melbourne",
       label: "Melbourne HQ",
-      address: "123 Health St, Melbourne VIC 3000",
-      phone: "(03) 9876 5432",
+      address: "88 Wellness Boulevard, Melbourne VIC 3000",
+      phone: "(03) 9123 4567",
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDEy3h5yg54TXOsqFf8qJGFnkOJHTVINhj9VoQfplzodGthsnplRXcEwSDRUgiBTSU6eD2Pq2e55a3TE5wZ5YWGheBGfu5TShZQPV5i8Z2L3qVq-cY1o3kEZpGsH5ku13kVkCQOMH4X-jZB1tyEkwSrzMLlPSYYqblvfC50q5miGw9nghzN9tLySAAib0Jc3dPR788n2n5ibYxi4dIlByKlG18GquxzfrtpyF4nNDOmZWVM1oAB61cQRYzPBoTNik-AK37OvwzdTNM"
     },
     {
       city: "Sydney",
       label: "Sydney Office",
-      address: "456 Care Ave, Sydney NSW 2000",
-      phone: "(02) 8765 4321",
+      address: "42 Harmony Street, Sydney NSW 2000",
+      phone: "(02) 9234 5678",
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCxYMuugwFcOiL4h2hTQ3LWAOcxmmHak4IjU3UzJH0iIw2FkRHoe4J6MS9lnliGN0LpZzDBxhbZsxzouxO9xUs8RfT3ApJYUzRh7GAqSUSY9_wYix446LND9lNxNjR1ymZh-gANVaIWxd3b8JVAoEunz9A5IbLf5cx6hw8csGm8FSSJRThJeJgpqxdarMPSLmY44M7Aos6Flsl5xccH2gYi4ENVgnGbuldNhTtKUDOK4LYLts95FEPsHEtOJ1ehBHpRCc7fMwK4wV4"
     }
   ],
@@ -395,7 +395,7 @@ export const contactPage = {
     subtitle: "Find quick answers to typical NDIS service queries.",
     items: [
       {
-        question: "How do I start my NDIS plan with Speedcare?",
+        question: "How do I start my NDIS plan with Spedcare?",
         answer: "Starting is simple. Contact our team through the form above or call our Melbourne branch. We will assign a dedicated support coordinator to walk you through our intake process and align our services with your NDIS plan goals."
       },
       {
@@ -403,8 +403,8 @@ export const contactPage = {
         answer: "Yes, while our main branches are in Melbourne and Sydney, we have a network of qualified healthcare professionals providing in-home support across various regional centers in Victoria and New South Wales."
       },
       {
-        question: "Is Speedcare a registered NDIS provider?",
-        answer: "Absolutely. We are fully registered with the NDIS Quality and Safeguards Commission. Our registration number is 4050001234, ensuring we meet all national standards for safety and quality."
+        question: "Is Spedcare a registered NDIS provider?",
+        answer: "Absolutely. We are fully registered with the NDIS Quality and Safeguards Commission. Our registration number is 4050087654, ensuring we meet all national standards for safety and quality."
       }
     ]
   }

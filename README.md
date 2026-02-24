@@ -1,6 +1,6 @@
-# Speedcare Services - React Vite Application
+# Spedcare Services - React Vite Application
 
-A pixel-perfect React conversion of the Speedcare Services NDIS provider website.
+A pixel-perfect React conversion of the Spedcare Services NDIS provider website.
 
 ## Features
 
