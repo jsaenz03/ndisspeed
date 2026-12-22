@@ -2,45 +2,56 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { homePage, siteConfig } from '../data/mockData';
 
+const revealDelay = (index: number): React.CSSProperties =>
+  ({ '--reveal-delay': `${Math.min(index, 5) * 70}ms` }) as React.CSSProperties;
+
 export const HomePage: React.FC = () => {
   return (
     <div className="bg-background-light">
       {/* Hero Section */}
-      <section className="bg-white py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wide">
-                <span className="material-symbols-outlined text-sm">verified_user</span>
+      <section className="bg-white py-14 sm:py-20 lg:py-24">
+        <div className="container-page">
+          <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="space-y-5 sm:space-y-6">
+              <div
+                className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-[13px] font-semibold uppercase tracking-wide text-primary"
+                data-reveal
+              >
+                <span className="material-symbols-outlined text-base" aria-hidden="true">verified_user</span>
                 {homePage.hero.badge}
               </div>
-              <h1 className="text-4xl lg:text-5xl font-bold text-slate-900 leading-[1.15] tracking-tight">
-                Welcome To <br /><span className="text-primary">Spedcare Services</span>
+              <h1 className="text-fluid-hero font-bold text-slate-900" data-reveal style={revealDelay(1)}>
+                Welcome To <span className="block text-primary">Spedcare Services</span>
               </h1>
-              <p className="text-lg text-slate-600 max-w-xl leading-relaxed">
+              <p
+                className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg"
+                data-reveal
+                style={revealDelay(2)}
+              >
                 {homePage.hero.subheadline}
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                <Link
-                  to="/services"
-                  className="bg-primary hover:bg-primary-dark text-white px-7 py-3.5 rounded-md text-base font-medium transition-colors text-center"
-                >
+              <div
+                className="flex flex-col gap-3 pt-1 sm:flex-row sm:pt-2"
+                data-reveal
+                style={revealDelay(3)}
+              >
+                <Link to="/intake-form" className="btn btn-primary w-full sm:w-auto">
                   {homePage.hero.ctaPrimary}
                 </Link>
-                <Link
-                  to="/about"
-                  className="border border-slate-300 text-slate-700 hover:border-primary hover:text-primary px-7 py-3.5 rounded-md text-base font-medium transition-colors text-center"
-                >
+                <Link to="/services" className="btn btn-outline w-full sm:w-auto">
                   {homePage.hero.ctaSecondary}
                 </Link>
               </div>
             </div>
-            <div className="relative">
-              <div className="rounded-xl overflow-hidden shadow-lg">
+            <div className="relative" data-reveal style={revealDelay(2)}>
+              <div className="overflow-hidden rounded-xl">
                 <img
                   src={homePage.hero.image.src}
                   alt={homePage.hero.image.alt}
-                  className="w-full h-auto object-cover aspect-[4/3]"
+                  width={757}
+                  height={768}
+                  decoding="async"
+                  className="aspect-[4/3] h-auto w-full object-cover"
                 />
               </div>
             </div>
@@ -49,27 +60,27 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* SPEED Values Section */}
-      <section className="py-20 bg-primary-deep">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <p className="text-sm font-semibold text-accent-gold uppercase tracking-wide mb-3">
+      <section className="bg-primary-deep py-16 sm:py-20">
+        <div className="container-page">
+          <div className="mb-10 text-center sm:mb-12" data-reveal>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent-gold">
               {homePage.values.subtitle}
             </p>
-            <h3 className="text-3xl lg:text-4xl font-bold text-white tracking-tight">
-              {homePage.values.title}
-            </h3>
+            <h2 className="text-fluid-section font-bold text-white">{homePage.values.title}</h2>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
-            {homePage.values.items.map((value) => (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
+            {homePage.values.items.map((value, index) => (
               <div
                 key={value.letter}
-                className="bg-white/5 border border-white/10 p-6 rounded-xl hover:bg-white/10 transition-colors"
+                className="rounded-xl border border-white/10 bg-white/5 p-5 transition-colors hover:bg-white/10 sm:p-6 sm:last:col-span-2 lg:last:col-span-1"
+                data-reveal
+                style={revealDelay(index)}
               >
-                <div className="w-10 h-10 bg-accent-gold/15 rounded-lg flex items-center justify-center text-accent-gold mb-5">
-                  <span className="material-symbols-outlined text-xl">{value.icon}</span>
+                <div className="mb-4 grid size-10 place-items-center rounded-lg bg-accent-gold/15 text-accent-gold">
+                  <span className="material-symbols-outlined text-xl" aria-hidden="true">{value.icon}</span>
                 </div>
-                <h4 className="text-base font-semibold mb-2 text-white">{value.title}</h4>
-                <p className="text-sm text-white/70 leading-relaxed">{value.description}</p>
+                <h3 className="mb-2 text-base font-semibold text-white">{value.title}</h3>
+                <p className="text-[15px] leading-relaxed text-white/75">{value.description}</p>
               </div>
             ))}
           </div>
@@ -77,38 +88,45 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* NDIS Services Grid */}
-      <section className="py-20 lg:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-12">
-            <div className="max-w-2xl">
-              <p className="text-sm font-semibold text-primary uppercase tracking-wide mb-3">
+      <section className="bg-white py-16 sm:py-20 lg:py-24">
+        <div className="container-page">
+          <div className="mb-10 flex flex-col gap-5 sm:mb-12 md:flex-row md:items-end md:justify-between md:gap-6">
+            <div className="max-w-2xl" data-reveal>
+              <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-primary">
                 {homePage.services.subtitle}
               </p>
-              <h3 className="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight">
+              <h2 className="text-fluid-section font-bold text-slate-900">
                 {homePage.services.title}
-              </h3>
+              </h2>
             </div>
             <Link
               to="/services"
-              className="text-primary font-semibold inline-flex items-center gap-1.5 group"
+              className="group inline-flex min-h-11 items-center gap-1.5 self-start text-base font-semibold text-primary md:self-auto"
+              data-reveal
+              style={revealDelay(1)}
             >
               {homePage.services.cta}
-              <span className="material-symbols-outlined text-xl group-hover:translate-x-0.5 transition-transform">
+              <span
+                className="material-symbols-outlined text-xl motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+                aria-hidden="true"
+              >
                 arrow_forward
               </span>
             </Link>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {homePage.services.items.map((service) => (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {homePage.services.items.map((service, index) => (
               <div
                 key={service.title}
-                className="bg-white p-7 rounded-xl border border-slate-200 hover:border-primary/40 hover:shadow-md transition-all"
+                className="rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-primary/40 hover:shadow-md sm:p-7"
+                data-reveal
+                style={revealDelay(index)}
               >
-                <div className="w-11 h-11 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-5">
-                  <span className="material-symbols-outlined text-2xl">{service.icon}</span>
+                <div className="mb-4 grid size-11 place-items-center rounded-lg bg-primary/10 text-primary">
+                  <span className="material-symbols-outlined text-2xl" aria-hidden="true">{service.icon}</span>
                 </div>
-                <h4 className="text-lg font-semibold text-slate-900 mb-3">{service.title}</h4>
-                <p className="text-sm text-slate-600 leading-relaxed">{service.description}</p>
+                <h3 className="mb-2.5 text-fluid-card font-semibold text-slate-900">{service.title}</h3>
+                <p className="text-base leading-relaxed text-slate-600">{service.description}</p>
               </div>
             ))}
           </div>
@@ -116,67 +134,84 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Mission & Vision Section */}
-      <section className="py-20 lg:py-24 bg-slate-50 border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
-            <div className="space-y-5">
-              <div className="flex items-center gap-3 text-primary">
-                <span className="material-symbols-outlined text-2xl">flag</span>
-                <h3 className="text-2xl font-bold tracking-tight text-slate-900">
+      <section className="bg-slate-50 py-16 sm:py-20 lg:py-24">
+        <div className="container-page">
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className="space-y-4" data-reveal>
+              <div className="flex items-center gap-3">
+                <span className="material-symbols-outlined text-2xl text-primary" aria-hidden="true">flag</span>
+                <h2 className="text-2xl font-bold tracking-tight text-slate-900">
                   {homePage.mission.title}
-                </h3>
+                </h2>
               </div>
-              <p className="text-base lg:text-lg text-slate-600 leading-relaxed">{homePage.mission.content}</p>
+              <p className="max-w-prose text-base leading-relaxed text-slate-600 lg:text-lg">
+                {homePage.mission.content}
+              </p>
               <ul className="space-y-3 pt-1">
-                {homePage.mission.points.map((point, index) => (
-                  <li key={index} className="flex gap-3 text-slate-700">
-                    <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-primary/10 text-primary flex-shrink-0 mt-0.5">
-                      <span className="material-symbols-outlined text-sm">check</span>
+                {homePage.mission.points.map((point) => (
+                  <li key={point} className="flex gap-3 text-slate-700">
+                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                      <span className="material-symbols-outlined text-sm" aria-hidden="true">check</span>
                     </span>
                     <span className="leading-relaxed">{point}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="space-y-5">
-              <div className="flex items-center gap-3 text-primary">
-                <span className="material-symbols-outlined text-2xl">visibility</span>
-                <h3 className="text-2xl font-bold tracking-tight text-slate-900">
+            <div className="space-y-4" data-reveal style={revealDelay(2)}>
+              <div className="flex items-center gap-3">
+                <span className="material-symbols-outlined text-2xl text-primary" aria-hidden="true">visibility</span>
+                <h2 className="text-2xl font-bold tracking-tight text-slate-900">
                   {homePage.vision.title}
-                </h3>
+                </h2>
               </div>
-              <p className="text-base lg:text-lg text-slate-600 leading-relaxed">{homePage.vision.content}</p>
-              <div className="p-6 bg-white rounded-xl border border-slate-200">
+              <p className="max-w-prose text-base leading-relaxed text-slate-600 lg:text-lg">
+                {homePage.vision.content}
+              </p>
+              <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
                 <div className="flex gap-3">
-                  <span className="material-symbols-outlined text-primary text-2xl">format_quote</span>
-                  <p className="italic text-slate-600 leading-relaxed">{homePage.vision.quote}</p>
+                  <span className="material-symbols-outlined text-2xl text-primary" aria-hidden="true">format_quote</span>
+                  <blockquote className="italic leading-relaxed text-slate-600">{homePage.vision.quote}</blockquote>
                 </div>
               </div>
             </div>
+          </div>
+          <div className="mt-10 sm:mt-12" data-reveal>
+            <img
+              src="/images/photo-muslim2.jpg"
+              alt="A family sharing a happy moment together at home"
+              width={1600}
+              height={547}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[2/1] w-full rounded-xl object-cover object-[75%_center] sm:aspect-[3/1] sm:object-center"
+            />
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-primary">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-5">
+      <section className="bg-primary py-16 sm:py-20">
+        <div className="container-page text-center">
+          <h2 className="mb-4 text-fluid-section font-bold text-white" data-reveal>
             {homePage.cta.headline}
           </h2>
-          <p className="text-white/80 text-lg max-w-2xl mx-auto mb-9">
+          <p
+            className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg"
+            data-reveal
+            style={revealDelay(1)}
+          >
             {homePage.cta.subheadline}
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-3">
-            <Link
-              to="/contact"
-              className="bg-white text-primary hover:bg-slate-100 px-8 py-3.5 rounded-md font-semibold text-base transition-colors text-center"
-            >
+          <div
+            className="flex flex-col justify-center gap-3 sm:flex-row"
+            data-reveal
+            style={revealDelay(2)}
+          >
+            <Link to="/intake-form" className="btn btn-white w-full sm:w-auto">
               {homePage.cta.primary}
             </Link>
-            <a
-              href={`tel:${siteConfig.contact.phone.replace(/\D/g, '')}`}
-              className="border border-white/40 text-white hover:bg-white/10 px-8 py-3.5 rounded-md font-semibold text-base transition-colors text-center"
-            >
+            <a href={siteConfig.contact.phoneHref} className="btn btn-outline-light w-full sm:w-auto">
               {homePage.cta.secondary}
             </a>
           </div>

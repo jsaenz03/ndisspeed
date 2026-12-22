@@ -8,7 +8,9 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "validate": "tsc --noEmit"
+    "validate": "tsc --noEmit",
+    "check:content": "node scripts/check-content.mjs",
+    "check:intake": "node scripts/check-intake.mjs"
   },
   "dependencies": {
     "react": "^18.2.0",

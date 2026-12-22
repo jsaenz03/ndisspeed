@@ -21,6 +21,11 @@ export default {
         display: ['Lexend', 'sans-serif'],
         sans: ['Lexend', 'sans-serif']
       },
+      fontSize: {
+        'fluid-hero': ['clamp(1.625rem, 1.05rem + 2.3vw, 3rem)', { lineHeight: '1.1', letterSpacing: '-0.025em' }],
+        'fluid-section': ['clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem)', { lineHeight: '1.15', letterSpacing: '-0.02em' }],
+        'fluid-card': ['clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem)', { lineHeight: '1.3' }]
+      },
       borderRadius: {
         DEFAULT: '0.25rem',
         lg: '0.5rem',
@@ -29,11 +34,16 @@ export default {
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-out forwards',
+        'menu-in': 'menuIn 0.18s ease-out',
         'spin': 'spin 1s linear infinite'
       },
       keyframes: {
         fadeIn: {
           '0%': { opacity: '0', transform: 'translateY(10px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' }
+        },
+        menuIn: {
+          '0%': { opacity: '0', transform: 'translateY(-6px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' }
         }
       }

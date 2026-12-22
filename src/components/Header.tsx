@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { siteConfig } from '../data/mockData';
 
@@ -17,6 +17,8 @@ const navItems: NavItem[] = [
 export const Header: React.FC = () => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   const isActive = (href: string): boolean => {
     if (href === '/') {
@@ -25,30 +27,64 @@ export const Header: React.FC = () => {
     return location.pathname.startsWith(href);
   };
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
+
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+    <header
+      className={`sticky top-0 z-50 w-full border-b border-slate-200 bg-white transition-shadow duration-200 ${
+        scrolled ? 'shadow-sm' : ''
+      }`}
+    >
+      <div className="container-page">
+        <div className="flex h-16 items-center justify-between gap-4 lg:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="bg-primary p-1.5 rounded-lg">
-              <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                <path d="M39.5563 34.1455V13.8546C39.5563 15.708 36.8773 17.3437 32.7927 18.3189C30.2914 18.916 27.263 19.2655 24 19.2655C20.737 19.2655 17.7086 18.916 15.2073 18.3189C11.1227 17.3437 8.44365 15.708 8.44365 13.8546V34.1455C8.44365 35.9988 11.1227 37.6346 15.2073 38.6098C17.7086 39.2069 20.737 39.5564 24 39.5564C27.1288 39.5564 30.2914 39.2069 32.7927 38.6098C36.8773 37.6346 39.5563 35.9988 39.5563 34.1455Z"/>
+          <Link to="/" className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-md">
+            <span className="grid size-9 place-items-center rounded-lg bg-primary">
+              <svg
+                className="h-5 w-5 text-white"
+                fill="currentColor"
+                viewBox="0 0 48 48"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path d="M39.5563 34.1455V13.8546C39.5563 15.708 36.8773 17.3437 32.7927 18.3189C30.2914 18.916 27.263 19.2655 24 19.2655C20.737 19.2655 17.7086 18.916 15.2073 18.3189C11.1227 17.3437 8.44365 15.708 8.44365 13.8546V34.1455C8.44365 35.9988 11.1227 37.6346 15.2073 38.6098C17.7086 39.2069 20.737 39.5564 24 39.5564C27.1288 39.5564 30.2914 39.2069 32.7927 38.6098C36.8773 37.6346 39.5563 35.9988 39.5563 34.1455Z" />
               </svg>
-            </div>
+            </span>
             <span className="text-lg font-semibold tracking-tight text-neutral-text">{siteConfig.name}</span>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
-                className={`text-sm font-medium transition-colors px-3 py-2 rounded-md ${
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                className={`inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium transition-colors ${
                   isActive(item.href)
-                    ? 'text-primary bg-primary/5'
-                    : 'text-slate-600 hover:text-primary hover:bg-slate-50'
+                    ? 'bg-primary/5 text-primary'
+                    : 'text-slate-600 hover:bg-slate-50 hover:text-primary'
                 }`}
               >
                 {item.label}
@@ -57,22 +93,26 @@ export const Header: React.FC = () => {
           </nav>
 
           {/* CTA Button */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <Link
-              to="/contact"
-              className="hidden lg:inline-flex bg-primary text-white text-sm font-medium py-2 px-5 rounded-md hover:bg-primary-dark transition-colors"
+              to="/intake-form"
+              aria-current={location.pathname === '/intake-form' ? 'page' : undefined}
+              className="btn btn-primary hidden min-h-10 px-5 py-2 text-sm lg:inline-flex"
             >
-              Contact Us
+              Start Intake
             </Link>
 
             {/* Mobile Menu Button */}
             <button
-              className="md:hidden text-neutral-text p-2 -mr-2"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
+              ref={menuButtonRef}
+              type="button"
+              className="-mr-2 grid size-11 place-items-center rounded-md text-neutral-text transition-colors hover:bg-slate-50 md:hidden"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav"
             >
-              <span className="material-symbols-outlined text-2xl">
+              <span className="material-symbols-outlined text-2xl" aria-hidden="true">
                 {mobileMenuOpen ? 'close' : 'menu'}
               </span>
             </button>
@@ -81,16 +121,20 @@ export const Header: React.FC = () => {
 
         {/* Mobile Nav */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-slate-100">
-            <nav className="flex flex-col gap-1">
+          <div
+            id="mobile-nav"
+            className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-slate-100 py-4 motion-safe:animate-menu-in md:hidden"
+          >
+            <nav className="flex flex-col gap-1" aria-label="Mobile">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   to={item.href}
-                  className={`text-sm font-medium transition-colors px-3 py-2.5 rounded-md ${
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  className={`flex min-h-12 items-center rounded-md px-3 text-base font-medium transition-colors ${
                     isActive(item.href)
-                      ? 'text-primary bg-primary/5'
-                      : 'text-slate-600 hover:text-primary hover:bg-slate-50'
+                      ? 'bg-primary/5 text-primary'
+                      : 'text-slate-600 hover:bg-slate-50 hover:text-primary'
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -98,11 +142,12 @@ export const Header: React.FC = () => {
                 </Link>
               ))}
               <Link
-                to="/contact"
-                className="bg-primary text-white text-sm font-medium py-2.5 px-5 rounded-md hover:bg-primary-dark transition-colors text-center mt-3"
+                to="/intake-form"
+                aria-current={location.pathname === '/intake-form' ? 'page' : undefined}
+                className="btn btn-primary mt-3 w-full"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Contact Us
+                Start Intake
               </Link>
             </nav>
           </div>

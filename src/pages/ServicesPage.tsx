@@ -1,79 +1,95 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { servicesPage } from '../data/mockData';
+import { servicesPage, siteConfig } from '../data/mockData';
+
+const revealDelay = (index: number): React.CSSProperties =>
+  ({ '--reveal-delay': `${Math.min(index, 5) * 70}ms` }) as React.CSSProperties;
 
 export const ServicesPage: React.FC = () => {
   return (
-    <div className="bg-background-light min-h-screen">
+    <div className="min-h-dvh bg-background-light">
       {/* Hero Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <span className="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-5">
+      <section className="bg-white py-14 sm:py-20">
+        <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div data-reveal>
+            <span className="mb-5 inline-flex items-center rounded-full bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary">
               {servicesPage.hero.badge}
             </span>
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 leading-[1.15] tracking-tight mb-5">
+            <h1 className="mb-4 text-fluid-hero font-bold text-slate-900 sm:mb-5">
               {servicesPage.hero.title}
-            </h2>
-            <p className="text-lg text-slate-600 mb-8 leading-relaxed max-w-xl">
+            </h1>
+            <p className="mb-7 max-w-xl text-base leading-relaxed text-slate-600 sm:mb-8 sm:text-lg">
               {servicesPage.hero.description}
             </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="#services-grid"
-                className="bg-primary text-white px-7 py-3.5 rounded-md font-medium text-base hover:bg-primary-dark transition-colors"
-              >
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link to="/intake-form" className="btn btn-primary w-full sm:w-auto">
                 {servicesPage.hero.ctaPrimary}
               </Link>
-              <Link
-                to="/contact"
-                className="border border-slate-300 text-slate-700 hover:border-primary hover:text-primary px-7 py-3.5 rounded-md font-medium text-base transition-colors"
-              >
+              <a href="#services-grid" className="btn btn-outline w-full sm:w-auto">
                 {servicesPage.hero.ctaSecondary}
-              </Link>
+              </a>
             </div>
           </div>
-          <div className="relative">
+          <div className="relative" data-reveal style={revealDelay(2)}>
             <img
               src={servicesPage.hero.image.src}
               alt={servicesPage.hero.image.alt}
-              className="rounded-xl shadow-lg w-full h-[420px] lg:h-[500px] object-cover"
+              width={757}
+              height={684}
+              decoding="async"
+              className="aspect-[4/3] w-full rounded-xl object-cover sm:aspect-[16/10] lg:aspect-[5/4]"
             />
           </div>
         </div>
       </section>
 
       {/* Services Grid */}
-      <section id="services-grid" className="py-20 lg:py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-4 tracking-tight">{servicesPage.servicesGrid.title}</h2>
-            <p className="text-slate-600 max-w-2xl mx-auto leading-relaxed">{servicesPage.servicesGrid.subtitle}</p>
+      <section id="services-grid" className="scroll-mt-24 bg-slate-50 py-16 sm:py-20 lg:py-24">
+        <div className="container-page">
+          <div className="mb-10 text-center sm:mb-12" data-reveal>
+            <h2 className="mb-3 text-fluid-section font-bold text-slate-900 sm:mb-4">
+              {servicesPage.servicesGrid.title}
+            </h2>
+            <p className="mx-auto max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              {servicesPage.servicesGrid.subtitle}
+            </p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {servicesPage.servicesGrid.services.map((service) => (
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {servicesPage.servicesGrid.services.map((service, index) => (
               <div
                 key={service.title}
-                className="bg-white p-7 rounded-xl border border-slate-200 flex flex-col hover:border-primary/40 hover:shadow-md transition-all"
+                className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-primary/40 hover:shadow-md sm:p-7"
+                data-reveal
+                style={revealDelay(index)}
               >
-                <div className={`w-12 h-12 ${service.color === 'accent' ? 'bg-primary-deep' : 'bg-primary/10'} rounded-lg flex items-center justify-center ${service.color === 'accent' ? 'text-accent-gold' : 'text-primary'} mb-5`}>
-                  <span className="material-symbols-outlined text-2xl">{service.icon}</span>
+                <div
+                  className={`mb-4 grid size-12 place-items-center rounded-lg ${
+                    service.color === 'accent'
+                      ? 'bg-primary-deep text-accent-gold'
+                      : 'bg-primary/10 text-primary'
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-2xl" aria-hidden="true">{service.icon}</span>
                 </div>
-                <h3 className="text-lg font-semibold mb-3">{service.title}</h3>
-                <p className="text-slate-600 mb-5 flex-grow leading-relaxed text-sm">{service.description}</p>
-                <ul className="space-y-2.5 mb-6 text-sm text-slate-700">
-                  {service.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-center gap-2.5">
-                      <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-primary/10 text-primary flex-shrink-0">
-                        <span className="material-symbols-outlined text-xs">check</span>
+                <h3 className="mb-2.5 text-fluid-card font-semibold text-slate-900">{service.title}</h3>
+                <p className="mb-5 flex-grow text-base leading-relaxed text-slate-600">{service.description}</p>
+                <ul className="mb-6 space-y-2.5 text-[15px] text-slate-700">
+                  {service.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5">
+                      <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                        <span className="material-symbols-outlined text-xs" aria-hidden="true">check</span>
                       </span>
-                      {feature}
+                      <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
-                <button className="w-full py-2.5 px-4 rounded-md bg-slate-50 text-primary font-medium hover:bg-primary hover:text-white transition-colors text-sm">
-                  Learn More
-                </button>
+                <Link
+                  to="/intake-form"
+                  aria-label={`Enquire now about ${service.title}`}
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-slate-50 px-4 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-white"
+                >
+                  Enquire Now
+                </Link>
               </div>
             ))}
           </div>
@@ -81,84 +97,114 @@ export const ServicesPage: React.FC = () => {
       </section>
 
       {/* NDIS Process Section */}
-      <section className="py-20 lg:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
-            <div className="lg:w-1/2">
-              <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-5 tracking-tight">{servicesPage.process.title}</h2>
-              <p className="text-base lg:text-lg text-slate-600 mb-9 leading-relaxed">
+      <section className="bg-white py-16 sm:py-20 lg:py-24">
+        <div className="container-page">
+          <div className="flex flex-col gap-10 lg:flex-row lg:gap-16">
+            <div className="lg:w-1/2" data-reveal>
+              <h2 className="mb-4 text-fluid-section font-bold text-slate-900 sm:mb-5">
+                {servicesPage.process.title}
+              </h2>
+              <p className="mb-8 max-w-prose text-base leading-relaxed text-slate-600 sm:mb-9 sm:text-lg">
                 {servicesPage.process.description}
               </p>
-              <div className="space-y-7">
+              <ol className="space-y-6 sm:space-y-7">
                 {servicesPage.process.steps.map((step) => (
-                  <div key={step.number} className="flex gap-4">
-                    <div className="flex-shrink-0 w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-semibold text-sm">
+                  <li key={step.number} className="flex gap-4">
+                    <span
+                      className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold text-white"
+                      aria-hidden="true"
+                    >
                       {step.number}
-                    </div>
+                    </span>
                     <div className="pt-0.5">
-                      <h4 className="text-lg font-semibold mb-1.5">{step.title}</h4>
-                      <p className="text-slate-600 leading-relaxed text-sm">{step.description}</p>
+                      <h3 className="mb-1.5 text-lg font-semibold">{step.title}</h3>
+                      <p className="text-base leading-relaxed text-slate-600">{step.description}</p>
                     </div>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ol>
             </div>
-            <div className="lg:w-1/2">
-              <div className="bg-slate-50 p-8 lg:p-10 rounded-xl border border-slate-200">
-                <h4 className="text-xl font-bold mb-5 flex items-center gap-3">
-                  <span className="material-symbols-outlined text-primary text-2xl">help_center</span>
+            <div className="lg:w-1/2" data-reveal style={revealDelay(2)}>
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-6 sm:p-8 lg:p-10">
+                <h3 className="mb-5 flex items-center gap-3 text-xl font-bold">
+                  <span className="material-symbols-outlined text-2xl text-primary" aria-hidden="true">help_center</span>
                   {servicesPage.categories.title}
-                </h4>
-                <p className="text-slate-700 mb-6 leading-relaxed text-sm">
+                </h3>
+                <p className="mb-6 text-base leading-relaxed text-slate-700">
                   {servicesPage.categories.subtitle}
                 </p>
                 <div className="space-y-3">
                   {servicesPage.categories.items.map((category) => (
-                    <div key={category.title} className="p-4 bg-white rounded-lg border border-slate-200">
-                      <h5 className="font-semibold text-primary mb-1">{category.title}</h5>
-                      <p className="text-sm text-slate-500 leading-relaxed">{category.description}</p>
+                    <div key={category.title} className="rounded-lg border border-slate-200 bg-white p-4">
+                      <h4 className="mb-1 font-semibold text-primary">{category.title}</h4>
+                      <p className="text-[15px] leading-relaxed text-slate-600">{category.description}</p>
                     </div>
                   ))}
                 </div>
-                <div className="mt-6 pt-6 border-t border-slate-200">
-                  <p className="text-sm text-slate-500 italic">{servicesPage.categories.footerNote}</p>
+                <div className="mt-6 border-t border-slate-200 pt-6">
+                  <p className="text-[15px] italic text-slate-600">{servicesPage.categories.footerNote}</p>
                 </div>
               </div>
             </div>
+          </div>
+          <div className="mt-12 sm:mt-14" data-reveal>
+            <img
+              src={servicesPage.process.image.src}
+              alt={servicesPage.process.image.alt}
+              width={1600}
+              height={547}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[2/1] w-full rounded-xl object-cover object-[75%_center] sm:aspect-[3/1] sm:object-center"
+            />
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-primary">
-        <div className="max-w-7xl mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-5 tracking-tight">{servicesPage.cta.title}</h2>
-          <p className="text-lg text-white/85 mb-9 max-w-2xl mx-auto leading-relaxed">
+      <section className="bg-primary py-16 sm:py-20">
+        <div className="container-page text-center">
+          <h2 className="mb-4 text-fluid-section font-bold text-white" data-reveal>
+            {servicesPage.cta.title}
+          </h2>
+          <p
+            className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg"
+            data-reveal
+            style={revealDelay(1)}
+          >
             {servicesPage.cta.description}
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
-              to="/contact"
-              className="bg-white text-primary px-8 py-3.5 rounded-md font-semibold text-base hover:bg-slate-100 transition-colors"
-            >
+          <div
+            className="flex flex-col justify-center gap-3 sm:flex-row"
+            data-reveal
+            style={revealDelay(2)}
+          >
+            <Link to="/intake-form" className="btn btn-white w-full sm:w-auto">
               {servicesPage.cta.primary}
             </Link>
-            <Link
-              to="/contact"
-              className="border border-white/40 text-white px-8 py-3.5 rounded-md font-semibold text-base hover:bg-white/10 transition-colors"
-            >
+            <Link to="/contact#locations" className="btn btn-outline-light w-full sm:w-auto">
               {servicesPage.cta.secondary}
             </Link>
           </div>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-white/80">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-xl">call</span>
-              <span className="font-medium">{servicesPage.cta.phone}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-xl">mail</span>
-              <span className="font-medium">{servicesPage.cta.email}</span>
-            </div>
+          <div
+            className="mt-9 flex flex-col flex-wrap items-center justify-center gap-x-8 gap-y-2 text-white/85 sm:flex-row"
+            data-reveal
+            style={revealDelay(3)}
+          >
+            <a
+              href={siteConfig.contact.phoneHref}
+              className="inline-flex min-h-11 items-center gap-2 font-medium transition-colors hover:text-white"
+            >
+              <span className="material-symbols-outlined text-xl" aria-hidden="true">call</span>
+              <span>{servicesPage.cta.phone}</span>
+            </a>
+            <a
+              href={siteConfig.contact.emailHref}
+              className="inline-flex min-h-11 items-center gap-2 break-words font-medium transition-colors hover:text-white"
+            >
+              <span className="material-symbols-outlined text-xl" aria-hidden="true">mail</span>
+              <span>{servicesPage.cta.email}</span>
+            </a>
           </div>
         </div>
       </section>

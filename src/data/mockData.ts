@@ -7,8 +7,11 @@ export const siteConfig = {
   description: "Professional NDIS providers dedicated to delivering excellence in care and community support.",
   contact: {
     phone: "1800-SPEDCARE",
+    phoneHref: "tel:180077332273",
     email: "info@spedcare.com.au",
+    emailHref: "mailto:info@spedcare.com.au",
     address: "88 Wellness Boulevard, Suite 200, Melbourne VIC 3000",
+    addressLines: ["88 Wellness Boulevard, Suite 200", "Melbourne VIC 3000"],
     melbourne: {
       address: "88 Wellness Boulevard, Melbourne VIC 3000",
       phone: "(03) 9123 4567"
@@ -23,42 +26,19 @@ export const siteConfig = {
     abn: "98 765 432 109",
     acn: "987 654 321",
     providerNumber: "4050087654"
-  },
-  social: {
-    facebook: "#",
-    linkedin: "#",
-    website: "#"
   }
 } as const;
 
 export const navigation = {
-  main: [
-    { label: "Home", href: "/", active: false },
-    { label: "About Us", href: "/about", active: false },
-    { label: "Services", href: "/services", active: false },
-    { label: "NDIS Info", href: "#", active: false },
-    { label: "Contact", href: "/contact", active: false }
-  ],
   footer: {
     quickLinks: [
-      { label: "About Our Team", href: "#" },
-      { label: "Support Coordination", href: "#" },
-      { label: "Community Participation", href: "#" },
-      { label: "NDIS Pricing Guide", href: "#" }
+      { label: "Intake Form", href: "/intake-form" },
+      { label: "About Our Team", href: "/about#team" },
+      { label: "Support Coordination", href: "/services#services-grid" },
+      { label: "Community Participation", href: "/services#services-grid" },
+      { label: "NDIS Pricing Guide", href: "/contact#faq" }
     ],
-    legal: [
-      { label: "Privacy Policy", href: "#" },
-      { label: "Terms of Service", href: "#" },
-      { label: "Participant Handbook", href: "#" },
-      { label: "Compliance Statement", href: "#" }
-    ],
-    services: [
-      { label: "Community Nursing", href: "#" },
-      { label: "SDA/SIL Housing", href: "#" },
-      { label: "Life Skills Training", href: "#" },
-      { label: "Youth Programs", href: "#" },
-      { label: "In-Home Care", href: "#" }
-    ]
+    legal: ["Privacy Policy", "Terms of Service", "Participant Handbook", "Compliance Statement"]
   }
 } as const;
 
@@ -67,11 +47,11 @@ export const homePage = {
     badge: "Registered NDIS Provider",
     headline: "Welcome To Spedcare Services",
     subheadline: "Empowering NDIS participants with professional, systematic, and passionate care tailored to your unique journey. We provide support that respects your independence and celebrates your progress.",
-    ctaPrimary: "Our Services",
-    ctaSecondary: "Learn More",
+    ctaPrimary: "Start Intake Form",
+    ctaSecondary: "Explore Services",
     image: {
-      src: "https://lh3.googleusercontent.com/aida-public/AB6AXuBXmpJYY8DESsUkeVXEmIOvj-nMdBJKPAdvtEZDO_AMJ4WHm-nJg09JAIoiscxWzUrF77CyuLSpLThgXHx6RiZ3R1A1R7MYH70WFGSlgGBSuL1Uu12JumfCmEx6SCnnQtutI3xRZzT6pR-jY1SIDcli6kuUWa7PU2BQVw42SNNTvC0Y5iK9ouIIWxEFF9NZEyA8fGrShYfuCHEKVhi22e62WUucgK-EGLLT5O7SCxhiEprtiS-gHDLngCTtfLVa4pHWO3Zk8yskNvg",
-      alt: "Healthcare provider smiling at elderly client"
+      src: "/images/about-care-2.jpg",
+      alt: "A support worker sharing a laugh with a man in a wheelchair outdoors"
     }
   },
   values: {
@@ -154,7 +134,7 @@ export const homePage = {
     headline: "Share Your Cares With Us",
     subheadline: "We're here to listen and provide the support you need. Contact us today for a free consultation about your NDIS journey.",
     primary: "Get Started Now",
-    secondary: "Call 1800-SPED"
+    secondary: "Call 1800-SPEDCARE"
   }
 } as const;
 
@@ -162,10 +142,12 @@ export const aboutPage = {
   hero: {
     title: "Empowering Lives Through Dedicated Care",
     subtitle: "Providing professional NDIS support with excellence and empathy for individuals and families.",
+    ctaLabel: "Meet Our Team",
+    ctaHref: "#team",
     breadcrumb: { home: "Home", current: "About Us" },
     image: {
-      src: "https://lh3.googleusercontent.com/aida-public/AB6AXuADL5dTZl8Ly3Se4AQGEzfr7xp0T3v8UWybr50vdRmMaWdep5cv4ZSdMtt4wEms9xnwRNL1MY7AiyYbyKPMEujbTNXh4VkRND-6JN_0WqMSQeMkPncgJLg6d0X74LiNIAMfWzhZliqNy546-dHaS10uBnPwMO8bwcuO8BEBL68KblJaZEsNGhuB6SFjQ3cHlI-wsDN_lPcNPLX-LCtyY_8CfE9E1DFk9-9HiaiXrwAiQEq29UmMNmmeGtooK4a-Vj3LIhr1GuUuOmo",
-      alt: "Caring nurse smiling while assisting an elderly person"
+      src: "/images/photo-muslim2.jpg",
+      alt: "A family sharing a happy moment together at home"
     }
   },
   story: {
@@ -177,8 +159,8 @@ export const aboutPage = {
     ],
     quote: "Our success is measured by the smiles and independence of those we support every single day.",
     image: {
-      src: "https://lh3.googleusercontent.com/aida-public/AB6AXuCibwqrn2UgAw5KWblq1wY4E0SBbHjllVnItzGq1C3Qw_CzGQNiPW6O0B3zBobqPscuXFJz06UpOqi-7x2xbqcpFdHO9Gq689-AyZ13XWqw2krRgH0DGOtCDBxxHY9MRJiZ_BWqpsgtUC4PfOZf929vecHIzxIiTlUndAUq8PvDxJxj-4IUmvDYQnau15KDf4PrBrYgqxzODcHclNmZV9Ke6byTEKAgqe1dWhfknjNnXDu5dR-pBgoo8n4IqJ5umnIW__AjRpeShgU",
-      alt: "Group of diverse healthcare professionals discussing care plans"
+      src: "/images/about-care-1.jpg",
+      alt: "A support worker helping an older man walk along the beach"
     }
   },
   missionVision: {
@@ -211,8 +193,8 @@ export const aboutPage = {
         role: "Founder & Managing Director",
         bio: "With over 15 years in disability services, Sarah founded Spedcare to bridge the gap in personalized support.",
         image: {
-          src: "https://lh3.googleusercontent.com/aida-public/AB6AXuAf-bXIwjqJPSENq4ke4MBL-uC1iN3w63q_x_Nv9oZUPGyrtwPx1rKSXep7tVZgEhA706OakX5ngdfJrwmEx2hITKbw_NfilP3iKNNu8z44bUBMUcQx6A842Pq9DeBKY7qhOV_oDI3F_Dj5S5WeUCbUrDbjwMJ9n_dwxp2vZYIOFr7X6-I1rEWvCY4_JKwjaePc4jxD67uHH8cYXZ3M4ajdDqrG9Hr-IhFXgWbvfuDlq4uru_A1UiSXLnyCaZiQeYrsd2SL6wB6Q6A",
-          alt: "Professional portrait of the founder of Spedcare"
+          src: "/images/about-care-2.jpg",
+          alt: "A support worker sharing a laugh with a man in a wheelchair outdoors"
         }
       },
       {
@@ -220,8 +202,8 @@ export const aboutPage = {
         role: "Lead Care Coordinator",
         bio: "David ensures that every participant is matched with the right support workers to achieve their unique goals.",
         image: {
-          src: "https://lh3.googleusercontent.com/aida-public/AB6AXuBC0wie0JOpKMV6879SKqRE41ESjhaU7HBzbcnvg69tYynEX3-jjZVoY3ImKDw36LG4rJ5vedaMPJUJdUHmMbML9ZgT0jCchVvZ7tS3Kvo8CnnOEp1rH6vzRNsbh7x4BrwCh7SHrHRTonnJdunh83VZyRKkdfkJEXI86MwqXrA2HvjMAWI9EOzw2yUOIEOlQGIjUDuZyd4muOXR0rVHFjn3u5zLvM8A8l2l3Sgk9LYAucykq3LwvOUVwK8uwQh0COfzKCNslGhoK7s",
-          alt: "Professional portrait of a care coordinator"
+          src: "/images/about-care-1.jpg",
+          alt: "A support worker assisting an older man along the beach"
         }
       },
       {
@@ -229,8 +211,8 @@ export const aboutPage = {
         role: "Field Operations Manager",
         bio: "Maria leads our frontline support staff, ensuring consistent delivery of high-quality, empathetic care.",
         image: {
-          src: "https://lh3.googleusercontent.com/aida-public/AB6AXuCAeMgqJkPF87U-pi-3TRIL2FgHwoY4TPpRo6mvEMYjB9b0in-b215qil8nHmAljwBqYcr_Bv5j_5K8MQfgwyRqHZF68IEnkmkw8teM56aGWQTHicD6xBbQTQ7mz_UkT-P9OJ8WMSKFUtwDE_A3J6yC6V-KwzUkeYzB6nBZgvQD_1WVsomDyAqSglyFlnWQs8U2Gbi0Z4yblX9jF43p3RIf4GrY6vWe4COfON14C3Et_4XJSFFEiRii4BqmjGkLlHEfOO8oycG6ay0",
-          alt: "Friendly portrait of a lead support worker"
+          src: "/images/photo-muslim2.jpg",
+          alt: "A family enjoying time together at home"
         }
       }
     ]
@@ -247,11 +229,11 @@ export const servicesPage = {
     badge: "Empowering Your Independence",
     title: "Compassionate NDIS Support Tailored to You",
     description: "At Spedcare Services, we believe everyone deserves to live a full and independent life. Our team of professionals partners with you to provide the specialized care and skills development you need to thrive.",
-    ctaPrimary: "View Our Programs",
-    ctaSecondary: "Free Consultation",
+    ctaPrimary: "Start Intake Form",
+    ctaSecondary: "View Our Programs",
     image: {
-      src: "https://lh3.googleusercontent.com/aida-public/AB6AXuDdqzKJf-VcYmP8S1onq8BTKRJQpG19mu-DX7LG_AlXwkxc3hRZTxCS3PhYfSBc6q0d7JsTNGCkd2XJAPO8o3YJkogVf4ai3EGcGiHzuAodNy1iP56Jw0eQULHej65tV6p9ld--EE9iqcdWZaBy-pRYdzcRdxsM5mEyZzF4QCtkjid8GrwvbivRRdgqWq0AE2GhKZlBHBVwHPcUZzCOBcRXERPXFdA5Ig9utPIO2jKvwrmj0WDKHwnPAkJ_2DPUfxOolNXGMKNHjug",
-      alt: "Support worker smiling with an elderly patient in home"
+      src: "/images/about-care-1.jpg",
+      alt: "A support worker helping an older man walk along the beach"
     }
   },
   servicesGrid: {
@@ -326,7 +308,11 @@ export const servicesPage = {
         title: "Ongoing Review",
         description: "We regularly review your progress and adjust supports as your goals evolve and your life changes."
       }
-    ]
+    ],
+    image: {
+      src: "/images/photo-muslim2.jpg",
+      alt: "A family sharing a happy moment together at home"
+    }
   },
   categories: {
     title: "NDIS Support Categories",
@@ -350,10 +336,10 @@ export const servicesPage = {
   cta: {
     title: "Ready to get started?",
     description: "Take the first step towards a more independent and fulfilling life. Our team is here to help you navigate your NDIS plan.",
-    primary: "Request a Callback",
+    primary: "Start Intake Form",
     secondary: "Find a Local Office",
-    phone: "1800 123 456",
-    email: "hello@spedcare.com.au"
+    phone: "1800-SPEDCARE",
+    email: "info@spedcare.com.au"
   }
 } as const;
 
@@ -379,17 +365,20 @@ export const contactPage = {
       city: "Melbourne",
       label: "Melbourne HQ",
       address: "88 Wellness Boulevard, Melbourne VIC 3000",
-      phone: "(03) 9123 4567",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDEy3h5yg54TXOsqFf8qJGFnkOJHTVINhj9VoQfplzodGthsnplRXcEwSDRUgiBTSU6eD2Pq2e55a3TE5wZ5YWGheBGfu5TShZQPV5i8Z2L3qVq-cY1o3kEZpGsH5ku13kVkCQOMH4X-jZB1tyEkwSrzMLlPSYYqblvfC50q5miGw9nghzN9tLySAAib0Jc3dPR788n2n5ibYxi4dIlByKlG18GquxzfrtpyF4nNDOmZWVM1oAB61cQRYzPBoTNik-AK37OvwzdTNM"
+      phone: "(03) 9123 4567"
     },
     {
       city: "Sydney",
       label: "Sydney Office",
       address: "42 Harmony Street, Sydney NSW 2000",
-      phone: "(02) 9234 5678",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCxYMuugwFcOiL4h2hTQ3LWAOcxmmHak4IjU3UzJH0iIw2FkRHoe4J6MS9lnliGN0LpZzDBxhbZsxzouxO9xUs8RfT3ApJYUzRh7GAqSUSY9_wYix446LND9lNxNjR1ymZh-gANVaIWxd3b8JVAoEunz9A5IbLf5cx6hw8csGm8FSSJRThJeJgpqxdarMPSLmY44M7Aos6Flsl5xccH2gYi4ENVgnGbuldNhTtKUDOK4LYLts95FEPsHEtOJ1ehBHpRCc7fMwK4wV4"
+      phone: "(02) 9234 5678"
     }
   ],
+  intakeCta: {
+    title: "Ready to start your NDIS journey?",
+    description: "Complete our participant intake form and our team will be in touch within one business day.",
+    primary: "Start Intake Form"
+  },
   faq: {
     title: "Common Questions",
     subtitle: "Find quick answers to typical NDIS service queries.",
@@ -410,9 +399,100 @@ export const contactPage = {
   }
 } as const;
 
+export const intakePage = {
+  hero: {
+    badge: "Participant Intake",
+    title: "Participant Intake Form",
+    description:
+      "Share a few details about the participant and the support you're looking for. Once submitted, our team will review your information and contact you to discuss the next steps."
+  },
+  form: {
+    title: "Tell us about the participant",
+    requiredNote: "Fields marked with an asterisk are required.",
+    sections: {
+      participant: {
+        title: "Participant Details",
+        fields: {
+          ndisNumber: { label: "NDIS Number" },
+          language: { label: "Language Spoken" },
+          firstName: { label: "First Name" },
+          surname: { label: "Surname" },
+          dob: { label: "Date of Birth" },
+          phone: { label: "Contact Number" },
+          email: { label: "Email Address" },
+          address: { label: "Home Address" }
+        }
+      },
+      about: {
+        title: "About Participants",
+        fields: {
+          diagnosis: { label: "Diagnosis / Disability" },
+          behaviourSupport: { label: "Behaviour Support Plan", options: ["Yes", "No"] },
+          personalNeeds: { label: "Personal Needs & Mobility" }
+        }
+      },
+      plan: {
+        title: "Plan Details",
+        fields: {
+          planManagement: {
+            label: "Plan Management",
+            options: ["Self Manage", "Plan Manage", "NDIA Manage"]
+          }
+        }
+      },
+      support: {
+        title: "Support Person",
+        fields: {
+          participantRelationship: {
+            label: "Participant's Relationship",
+            placeholder: "Select an option",
+            options: ["Parent", "Guardian", "Advocate", "Other"]
+          },
+          supportName: { label: "Support Person Name" },
+          supportRelation: { label: "Relation to Participant" },
+          supportPhone: { label: "Support Person Phone" },
+          supportEmail: { label: "Support Person Email" }
+        }
+      },
+      start: {
+        title: "Preferred Start Date",
+        fields: {
+          startDate: { label: "Preferred Shift / Start Date" }
+        }
+      }
+    },
+    privacyNote: "Your information is handled securely and used only to coordinate care and support.",
+    submitButton: "Submit Intake Form",
+    submittingLabel: "Sending…"
+  },
+  sidebar: {
+    nextTitle: "What happens next?",
+    nextSteps: [
+      "We review your intake details within one business day.",
+      "A support coordinator contacts you to discuss your goals and NDIS plan.",
+      "We confirm your supports, schedule and service agreement."
+    ],
+    helpTitle: "Need help with your intake?",
+    helpText: "Our team can walk you through the form or take your details over the phone.",
+    privacyTitle: "Your privacy matters",
+    privacyText:
+      "Your details are sent securely to our intake team and handled in line with our Privacy Policy. We never share your information without your consent."
+  },
+  success: {
+    title: "Thank you for your intake submission",
+    description: "We've received your details and our team will be in touch within one business day.",
+    resetLabel: "Submit another intake"
+  },
+  errors: {
+    summaryTitle: "There is a problem with the form",
+    fallback: "We could not send your intake form right now. Please try again or call us on 1800-SPEDCARE."
+  }
+} as const;
+
 export type SiteConfig = typeof siteConfig;
 export type Navigation = typeof navigation;
 export type HomePage = typeof homePage;
 export type AboutPage = typeof aboutPage;
 export type ServicesPage = typeof servicesPage;
 export type ContactPage = typeof contactPage;
+export type IntakePage = typeof intakePage;
