@@ -93,7 +93,7 @@ try {
 
   // 6. Successful submission sends a formatted HTML email through Resend.
   process.env.INTAKE_OWNER_EMAIL = 'owner@example.com';
-  process.env.INTAKE_FROM_EMAIL = 'Spedcare Intake <intake@example.com>';
+  process.env.INTAKE_FROM_EMAIL = 'Speed Care Intake <intake@example.com>';
   mockFetch(() => new Response(JSON.stringify({ id: 'email_123' }), { status: 200 }));
 
   const ok = await handler(makeEvent(validPayload));
@@ -106,7 +106,7 @@ try {
 
   const sent = JSON.parse(calls[0].init.body);
   assert.deepEqual(sent.to, ['owner@example.com']);
-  assert.equal(sent.from, 'Spedcare Intake <intake@example.com>');
+  assert.equal(sent.from, 'Speed Care Intake <intake@example.com>');
   assert.equal(sent.reply_to, 'jane@example.com');
   assert.match(sent.subject, /Jane Citizen/);
 
@@ -135,6 +135,12 @@ try {
   });
   assert.ok(sent.html.includes('Needs hoist<br />and quiet space'), 'newlines should be preserved as breaks');
   assert.ok(sent.html.includes('Not provided'), 'blank optional fields should be marked');
+  assert.ok(sent.html.includes('Speed Care Services'), 'HTML email should include Speed Care Services branding');
+  assert.ok(!sent.html.includes('Spedcare'), 'HTML email should not include old Spedcare branding');
+  assert.ok(
+    /<td colspan="2" style="background-color:#00296b;/.test(sent.html),
+    'header row should span both email columns'
+  );
   assert.match(sent.text, /Personal Needs & Mobility: Needs hoist\nand quiet space/);
 
   // 7. User input is escaped in the HTML email.
@@ -163,7 +169,7 @@ try {
   // 9. Pure builders are deterministic for a fixed date.
   const fixedDate = new Date('2026-12-22T00:00:00Z');
   assert.match(buildIntakeEmailHtml(validPayload, fixedDate), /New Participant Intake Form/);
-  assert.match(buildIntakeEmailText(validPayload, fixedDate), /Spedcare Services/);
+  assert.match(buildIntakeEmailText(validPayload, fixedDate), /Speed Care Services/);
 
   console.log('OK: intake form handler validation, Resend payload, HTML escaping and error paths verified.');
 } finally {

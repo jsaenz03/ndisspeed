@@ -21,7 +21,7 @@ export const HomePage: React.FC = () => {
                 {homePage.hero.badge}
               </div>
               <h1 className="text-fluid-hero font-bold text-slate-900" data-reveal style={revealDelay(1)}>
-                Welcome To <span className="block text-primary">Spedcare Services</span>
+                Welcome To <span className="block text-primary">{siteConfig.name}</span>
               </h1>
               <p
                 className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg"
@@ -41,6 +41,29 @@ export const HomePage: React.FC = () => {
                 <Link to="/services" className="btn btn-outline w-full sm:w-auto">
                   {homePage.hero.ctaSecondary}
                 </Link>
+              </div>
+              <div
+                className="flex flex-wrap items-center gap-4 pt-1 sm:gap-5"
+                aria-label="Accreditations"
+                data-reveal
+                style={revealDelay(4)}
+              >
+                <img
+                  src="/images/registered-ndis-provider.jpg"
+                  alt="I love NDIS — We are a registered NDIS provider"
+                  width={900}
+                  height={472}
+                  decoding="async"
+                  className="h-10 w-auto rounded-md object-contain sm:h-12"
+                />
+                <img
+                  src="/images/nds-member.jpg"
+                  alt="NDS National Disability Services member"
+                  width={900}
+                  height={595}
+                  decoding="async"
+                  className="h-10 w-auto rounded-md object-contain sm:h-12"
+                />
               </div>
             </div>
             <div className="relative" data-reveal style={revealDelay(2)}>

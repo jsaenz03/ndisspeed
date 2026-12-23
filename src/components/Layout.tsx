@@ -8,11 +8,11 @@ interface LayoutProps {
 }
 
 const pageTitles: Record<string, string> = {
-  '/': 'Spedcare Services | Registered NDIS Provider',
-  '/about': 'About Us | Spedcare Services',
-  '/services': 'Our Services | Spedcare Services',
-  '/contact': 'Contact Us | Spedcare Services',
-  '/intake-form': 'Intake Form | Spedcare Services'
+  '/': 'Speed Care Services | Registered NDIS Provider',
+  '/about': 'About Us | Speed Care Services',
+  '/services': 'Our Services | Speed Care Services',
+  '/contact': 'Contact Us | Speed Care Services',
+  '/intake-form': 'Intake Form | Speed Care Services'
 };
 
 const HASH_SCROLL_OFFSET = 96;
@@ -27,7 +27,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   // Keep the document title in sync with the active route.
   useEffect(() => {
-    document.title = pageTitles[currentPath] ?? 'Page Not Found | Spedcare Services';
+    document.title = pageTitles[currentPath] ?? 'Page Not Found | Speed Care Services';
   }, [currentPath]);
 
   // Reset scroll on route change and resolve deep-link hashes before paint.

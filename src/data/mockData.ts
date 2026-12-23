@@ -1,31 +1,37 @@
-// Spedcare Services - Mock Data
-// Extracted from Stitch HTML designs
+// Speed Care Services - Site Content
+// Real company details from speedcareservices.com.au.
 
 export const siteConfig = {
-  name: "Spedcare Services",
-  tagline: "Registered NDIS Provider",
-  description: "Professional NDIS providers dedicated to delivering excellence in care and community support.",
+  name: "Speed Care Services",
+  tagline: "We Care at Speed.",
+  description:
+    "We are an NDIS provider that is committed to deliver holistic care to people with disability and empower them to be more independent in achieving their life goals. Together we collaborate to work as one for better outcomes.",
   contact: {
-    phone: "1800-SPEDCARE",
-    phoneHref: "tel:180077332273",
-    email: "info@spedcare.com.au",
-    emailHref: "mailto:info@spedcare.com.au",
-    address: "88 Wellness Boulevard, Suite 200, Melbourne VIC 3000",
-    addressLines: ["88 Wellness Boulevard, Suite 200", "Melbourne VIC 3000"],
+    phone: "0452 634 723",
+    phoneHref: "tel:0452634723",
+    email: "info@speedcareservices.com.au",
+    emailHref: "mailto:info@speedcareservices.com.au",
+    facebook: "https://www.facebook.com/profile.php?id=100088193144078",
+    coverage: "Melbourne & Sydney",
+    address: "Melbourne & Sydney",
+    addressLines: ["Melbourne & Sydney", "24/7"],
+    phones: [
+      { state: "NSW", city: "Sydney", display: "0452 634 723", href: "tel:0452634723" },
+      { state: "VIC", city: "Melbourne", display: "0452 403 608", href: "tel:0452403608" }
+    ],
     melbourne: {
-      address: "88 Wellness Boulevard, Melbourne VIC 3000",
-      phone: "(03) 9123 4567"
+      address: "Melbourne VIC",
+      phone: "0452 403 608"
     },
     sydney: {
-      address: "42 Harmony Street, Sydney NSW 2000",
-      phone: "(02) 9234 5678"
+      address: "Sydney NSW",
+      phone: "0452 634 723"
     },
-    hours: "Mon-Fri, 8am - 6pm"
+    hours: "24/7"
   },
   registration: {
-    abn: "98 765 432 109",
-    acn: "987 654 321",
-    providerNumber: "4050087654"
+    abn: "47 663 316 283",
+    acn: "663 316 283"
   }
 } as const;
 
@@ -33,25 +39,26 @@ export const navigation = {
   footer: {
     quickLinks: [
       { label: "Intake Form", href: "/intake-form" },
-      { label: "About Our Team", href: "/about#team" },
-      { label: "Support Coordination", href: "/services#services-grid" },
-      { label: "Community Participation", href: "/services#services-grid" },
-      { label: "NDIS Pricing Guide", href: "/contact#faq" }
+      { label: "About Us", href: "/about" },
+      { label: "Our Services", href: "/services#services-grid" },
+      { label: "Contact Us", href: "/contact" },
+      { label: "FAQ", href: "/contact#faq" }
     ],
-    legal: ["Privacy Policy", "Terms of Service", "Participant Handbook", "Compliance Statement"]
+    legal: ["Policies", "Terms and Condition"]
   }
 } as const;
 
 export const homePage = {
   hero: {
     badge: "Registered NDIS Provider",
-    headline: "Welcome To Spedcare Services",
-    subheadline: "Empowering NDIS participants with professional, systematic, and passionate care tailored to your unique journey. We provide support that respects your independence and celebrates your progress.",
+    headline: "Welcome To Speed Care Services",
+    subheadline:
+      "We Care at Speed. We are an NDIS provider that is committed to deliver holistic care to people with disability and empower them to be more independent in achieving their life goals. Together we collaborate to work as one for better outcomes.",
     ctaPrimary: "Start Intake Form",
     ctaSecondary: "Explore Services",
     image: {
       src: "/images/about-care-2.jpg",
-      alt: "A support worker sharing a laugh with a man in a wheelchair outdoors"
+      alt: "People supported by Speed Care Services together at home"
     }
   },
   values: {
@@ -84,7 +91,7 @@ export const homePage = {
       },
       {
         letter: "D",
-        title: "Deliver Standards",
+        title: "Deliver High Standards",
         description: "Committed to clinical excellence and the highest quality standards.",
         icon: "verified"
       }
@@ -96,123 +103,128 @@ export const homePage = {
     cta: "View All Services",
     items: [
       {
-        title: "Support Coordination",
-        description: "Navigating your NDIS plan and connecting you with the best available providers.",
+        title: "Assist Life Stage Transition",
+        description: "Coordination of supports, daily planning and budgeting, mentoring and decision making, and assistance with accommodation and tenancy obligations.",
         icon: "account_tree"
       },
       {
-        title: "Daily Living Tasks",
-        description: "Personal care and household tasks to help you maintain independence at home.",
+        title: "Community Nursing",
+        description: "Hospital discharge supports, care plan and medication management, continence, heart and lung, and head-to-toe assessments.",
+        icon: "health_and_safety"
+      },
+      {
+        title: "Daily Living Life Skills",
+        description: "Personal hygiene, health teaching, household management, accessing public transport and communicating with your support network.",
         icon: "home"
       },
       {
-        title: "Community Participation",
-        description: "Engaging in social, recreational, and educational activities in your community.",
+        title: "Participate Community",
+        description: "Attending courses, clubs and social groups, holidays and day trips, concerts and camps, and building skills to get out and about.",
         icon: "groups"
-      },
-      {
-        title: "Therapeutic Support",
-        description: "Specialized therapies designed to improve mobility, communication, and well-being.",
-        icon: "health_and_safety"
       }
     ]
   },
   mission: {
     title: "Our Mission",
-    content: "To provide exceptional disability support services that enhance quality of life and foster a sense of belonging. We aim to break barriers and create opportunities for every participant to thrive in their community.",
+    content:
+      "Our mission is to deliver an outstanding care to individuals with disabilities, special care needs and their families 24/7, helping every individual in achieving their personalised goals.",
     points: [
-      "Promoting inclusive environments for all individuals.",
-      "Ensuring clinical safety and person-centered planning."
+      "Deliver outstanding care to individuals with disabilities, special care needs and their families 24/7.",
+      "Help every individual achieve their personalised goals."
     ]
   },
   vision: {
     title: "Our Vision",
-    content: "To be the leading NDIS provider recognized for excellence, innovation, and unwavering commitment to the rights and dignity of people with disabilities across Australia.",
-    quote: "Our goal is simple: to make every day better for our participants through meaningful connections and reliable care."
+    content:
+      "Our commitment is to provide every individual with disability the utmost care and personalised support services to successfully achieve their life goals.",
+    quote: "We Care at Speed."
   },
   cta: {
-    headline: "Share Your Cares With Us",
-    subheadline: "We're here to listen and provide the support you need. Contact us today for a free consultation about your NDIS journey.",
+    headline: "Share Your Cares. Inspire Others.",
+    subheadline: "Join our movement to make the world a better place.",
     primary: "Get Started Now",
-    secondary: "Call 1800-SPEDCARE"
+    secondary: "Call 0452 634 723"
   }
 } as const;
 
 export const aboutPage = {
   hero: {
-    title: "Empowering Lives Through Dedicated Care",
-    subtitle: "Providing professional NDIS support with excellence and empathy for individuals and families.",
+    title: "About Speed Care Services",
+    subtitle:
+      "We are an NDIS provider that is committed to deliver holistic care to people with disability and empower them to be more independent in achieving their life goals. Together we collaborate to work as one for better outcomes.",
     ctaLabel: "Meet Our Team",
     ctaHref: "#team",
     breadcrumb: { home: "Home", current: "About Us" },
     image: {
       src: "/images/photo-muslim2.jpg",
-      alt: "A family sharing a happy moment together at home"
+      alt: "A family sharing time together at home"
     }
   },
   story: {
     tag: "Our Story",
-    title: "Collaboration and Community: How We Started",
+    title: "We Care at Speed.",
     paragraphs: [
-      "Spedcare Services was founded on the principle of providing high-quality, accessible care to NDIS participants. Our journey began with a simple observation: the community needed more than just clinical assistance; it needed true connection and empowerment.",
-      "Over the years, we have grown from a small passionate team to a trusted NDIS provider, but our core mission remains unchanged. We believe that every individual deserves to live a life of dignity, choice, and active community participation."
+      "We are an NDIS provider that is committed to deliver holistic care to people with disability and empower them to be more independent in achieving their life goals. Together we collaborate to work as one for better outcomes.",
+      "We are an NDIS provider that specialized in providing personalised Holistic In-Home care across Sydney and Melbourne."
     ],
-    quote: "Our success is measured by the smiles and independence of those we support every single day.",
+    quote: "Together we collaborate to work as one for better outcomes.",
     image: {
       src: "/images/about-care-1.jpg",
-      alt: "A support worker helping an older man walk along the beach"
+      alt: "A Speed Care support worker sharing a moment with a participant"
     }
   },
   missionVision: {
     mission: {
       title: "Our Mission",
-      content: "To provide personalized, high-quality NDIS support services that empower individuals with disabilities to achieve their goals, enhance their independence, and live fulfilling lives within their communities."
+      content:
+        "Our mission is to deliver an outstanding care to individuals with disabilities, special care needs and their families 24/7, helping every individual in achieving their personalised goals."
     },
     vision: {
       title: "Our Vision",
-      content: "To be the leading and most trusted choice for NDIS participants across the region, recognized for our unwavering commitment to excellence, innovation in care, and heart-centered approach to human services."
+      content:
+        "Our commitment is to provide every individual with disability the utmost care and personalised support services to successfully achieve their life goals."
     }
   },
   values: {
     title: "Our SPEED Values",
     subtitle: "These core principles guide every interaction and decision we make as a provider.",
     items: [
-      { letter: "S", title: "Service", description: "Committed to going above and beyond in every task.", icon: "volunteer_activism" },
-      { letter: "P", title: "Passion", description: "Fuelled by a genuine love for helping others thrive.", icon: "favorite" },
-      { letter: "E", title: "Excellence", description: "Maintaining the highest standards in professional care.", icon: "verified" },
-      { letter: "E", title: "Empathy", description: "Understanding the unique journey of every participant.", icon: "sentiment_satisfied" },
-      { letter: "D", title: "Dependability", description: "Reliable support you can trust at any time.", icon: "handshake" }
+      { letter: "S", title: "Systematic", description: "Structured and reliable care plans designed for consistency and individual success.", icon: "settings" },
+      { letter: "P", title: "Passionate", description: "Heartfelt dedication from a team that truly cares about your well-being.", icon: "favorite" },
+      { letter: "E", title: "Empower", description: "Building your confidence and independence to achieve your goals.", icon: "bolt" },
+      { letter: "E", title: "Efficient", description: "Timely and responsive support delivery that respects your schedule.", icon: "timer" },
+      { letter: "D", title: "Deliver High Standards", description: "Committed to clinical excellence and the highest quality standards.", icon: "verified" }
     ]
   },
   team: {
-    title: "Meet the Heart of Spedcare",
-    subtitle: "Dedicated professionals committed to your well-being and growth.",
+    title: "The Heart of Speed Care Services",
+    subtitle: "Dedicated support committed to your well-being and independence.",
     members: [
       {
-        name: "Sarah Henderson",
-        role: "Founder & Managing Director",
-        bio: "With over 15 years in disability services, Sarah founded Spedcare to bridge the gap in personalized support.",
+        name: "Holistic Care",
+        role: "Person-centred support",
+        bio: "We are committed to deliver holistic care to people with disability and empower them to be more independent in achieving their life goals.",
         image: {
           src: "/images/about-care-2.jpg",
-          alt: "A support worker sharing a laugh with a man in a wheelchair outdoors"
+          alt: "People supported by Speed Care Services together at home"
         }
       },
       {
-        name: "David Chen",
-        role: "Lead Care Coordinator",
-        bio: "David ensures that every participant is matched with the right support workers to achieve their unique goals.",
+        name: "Personalised Support",
+        role: "Melbourne & Sydney",
+        bio: "We provide personalised Holistic In-Home care across Sydney and Melbourne for individuals and their families.",
         image: {
           src: "/images/about-care-1.jpg",
-          alt: "A support worker assisting an older man along the beach"
+          alt: "A Speed Care support worker sharing a moment with a participant"
         }
       },
       {
-        name: "Maria Rodriguez",
-        role: "Field Operations Manager",
-        bio: "Maria leads our frontline support staff, ensuring consistent delivery of high-quality, empathetic care.",
+        name: "24/7 Availability",
+        role: "We Care at Speed.",
+        bio: "Our support is available 24/7, and together we collaborate to work as one for better outcomes.",
         image: {
           src: "/images/photo-muslim2.jpg",
-          alt: "A family enjoying time together at home"
+          alt: "A family sharing time together at home"
         }
       }
     ]
@@ -228,58 +240,136 @@ export const servicesPage = {
   hero: {
     badge: "Empowering Your Independence",
     title: "Compassionate NDIS Support Tailored to You",
-    description: "At Spedcare Services, we believe everyone deserves to live a full and independent life. Our team of professionals partners with you to provide the specialized care and skills development you need to thrive.",
+    description:
+      "At Speed Care Services, we believe everyone deserves to live a full and independent life. We provide personalised in-home care and community support across Melbourne and Sydney.",
     ctaPrimary: "Start Intake Form",
     ctaSecondary: "View Our Programs",
     image: {
       src: "/images/about-care-1.jpg",
-      alt: "A support worker helping an older man walk along the beach"
+      alt: "A Speed Care support worker sharing a moment with a participant"
     }
   },
   servicesGrid: {
     title: "Comprehensive Support Programs",
-    subtitle: "We offer a wide range of registered NDIS supports designed to assist participants in every stage of their life journey.",
+    subtitle: "We offer a wide range of NDIS supports designed to assist participants in every stage of their life journey.",
     services: [
       {
         title: "Assist Life Stage Transition",
-        description: "Supporting participants through major changes like moving house or starting a new job.",
+        description: "Support to coordinate services, plan daily life and build decision-making skills through life changes.",
         icon: "trending_up",
-        features: ["Mentoring & Peer Support", "Individual Skill Development", "Assistance with Decision Making"],
+        features: [
+          "Coordination of supports",
+          "Daily planning and budgeting",
+          "Mentoring and assistance with decision making",
+          "Assistance with accommodation and tenancy obligations."
+        ],
         color: "primary"
       },
       {
-        title: "Community Nursing Care",
-        description: "In-home clinical care provided by registered nurses for complex health needs.",
-        icon: "medical_information",
-        features: ["Medication Management", "Wound & Diabetes Care", "Post-Hospital Recovery Support"],
+        title: "Assist Personal Activities",
+        description: "Dignified help with daily personal activities and attending medical and personal appointments.",
+        icon: "volunteer_activism",
+        features: ["Assistance in feeding", "Assisting in medical and personal appointments"],
         color: "accent"
+      },
+      {
+        title: "Community Nursing",
+        description: "In-home nursing support for hospital discharge, care plans, medication and health assessments.",
+        icon: "medical_information",
+        features: [
+          "Hospital discharge supports",
+          "Care plan management",
+          "Medication management",
+          "Continence assessment",
+          "Heart and lung assessment",
+          "Head to toe assessment (eg: pressure injuries, skin tears and vital signs)."
+        ],
+        color: "primary"
       },
       {
         title: "Daily Living Life Skills",
-        description: "Training focused on increasing independence in your home and community.",
+        description: "Building everyday independence at home and in the community.",
         icon: "self_improvement",
-        features: ["Household Task Training", "Financial & Budgeting Skills", "Public Transport Training"],
-        color: "primary"
-      },
-      {
-        title: "Personal Care Support",
-        description: "Dignified assistance with personal daily routines to help you feel your best.",
-        icon: "volunteer_activism",
-        features: ["Showering & Dressing", "Grooming & Oral Hygiene", "Meal Preparation & Support"],
+        features: [
+          "Personal hygiene",
+          "Health teaching",
+          "Household management",
+          "Accessing public transport",
+          "Communicating with support network"
+        ],
         color: "accent"
       },
       {
-        title: "Group & Centre Activities",
-        description: "Social community participation through engaging and inclusive group programs.",
+        title: "Group Centre Base Activities",
+        description: "Group-based support for employment, education, healthy living and community events.",
         icon: "groups",
-        features: ["Creative Arts & Workshops", "Community Outings", "Fitness & Wellness Groups"],
+        features: [
+          "Assisting in participation in employment and education",
+          "Assisting in healthy lifestyle (eg: Gym).",
+          "Assisting in familiarising your community",
+          "Assisting in attending community event",
+          "Assisting on a holiday trip",
+          "Assisting in joining social group and personal development"
+        ],
         color: "primary"
       },
       {
-        title: "Travel & Transport",
-        description: "Reliable transport assistance for your medical appointments and social life.",
+        title: "Travel Transport Support",
+        description: "Assistance accessing taxis, public transport and getting to work, education and appointments.",
         icon: "commute",
-        features: ["Specialised Vehicle Support", "Door-to-Door Assistance", "Support for Grocery Shopping"],
+        features: [
+          "Assisting in accessing taxi and other form of transport",
+          "Assisting in going to work, education and other appointments"
+        ],
+        color: "accent"
+      },
+      {
+        title: "Innovative Community Participation",
+        description: "Developing new skills, networks and support groups based on your preferences.",
+        icon: "explore",
+        features: [
+          "Assisting in developing new skills and capabilities.",
+          "Assisting in organising new network and support group as per client preference.",
+          "Assists in finding Suitable job"
+        ],
+        color: "primary"
+      },
+      {
+        title: "Daily Tasks Shared Living",
+        description: "Assistance and supervision of daily life in shared living environments, including respite care.",
+        icon: "home",
+        features: [
+          "Assisting and supervising of daily life in shared living environment",
+          "Respite care assistance"
+        ],
+        color: "accent"
+      },
+      {
+        title: "Household Task",
+        description: "Help with domestic services including laundry, dishwashing, dusting, vacuuming and cleaning.",
+        icon: "cleaning_services",
+        features: [
+          "Assisting in Domestic Services:",
+          "Laundry",
+          "Dishwashing",
+          "Dusting and vacuuming",
+          "Toilet and kitchen cleaning"
+        ],
+        color: "primary"
+      },
+      {
+        title: "Participate Community",
+        description: "Support to pursue interests, join social groups, enjoy outings and build community skills.",
+        icon: "diversity_3",
+        features: [
+          "Attending a course or a class to pursue an interest",
+          "Joining a club or social group",
+          "Going on holidays, or just for a day out",
+          "Attending a show or concert, or even just a trip to the movies",
+          "Attending a camp",
+          "Develop skills to get out and about – like using public transport",
+          "Learning how to use social media"
+        ],
         color: "accent"
       }
     ]
@@ -316,7 +406,7 @@ export const servicesPage = {
   },
   categories: {
     title: "NDIS Support Categories",
-    subtitle: "Spedcare Services is registered to provide supports under several NDIS registration groups:",
+    subtitle: "Speed Care Services provides personalised in-home care and community support across Melbourne and Sydney:",
     items: [
       {
         title: "Core Supports",
@@ -331,22 +421,23 @@ export const servicesPage = {
         description: "Assistive technology or home modifications to improve access."
       }
     ],
-    footerNote: "Need help understanding your plan? Our NDIS experts are ready to guide you."
+    footerNote: "Need help understanding your plan? Our team is ready to guide you."
   },
   cta: {
     title: "Ready to get started?",
     description: "Take the first step towards a more independent and fulfilling life. Our team is here to help you navigate your NDIS plan.",
     primary: "Start Intake Form",
     secondary: "Find a Local Office",
-    phone: "1800-SPEDCARE",
-    email: "info@spedcare.com.au"
+    phone: "0452 634 723",
+    email: "info@speedcareservices.com.au"
   }
 } as const;
 
 export const contactPage = {
   hero: {
-    title: "Contact Spedcare Services",
-    description: "We're here to support your NDIS journey with professional and warm healthcare services. Reach out to our team for personalized assistance."
+    title: "Contact Speed Care Services",
+    description:
+      "We are an NDIS provider that is committed to deliver holistic care to people with disability and empower them to be more independent in achieving their life goals. Together we collaborate to work as one for better outcomes."
   },
   form: {
     title: "Send us a message",
@@ -363,15 +454,15 @@ export const contactPage = {
   locations: [
     {
       city: "Melbourne",
-      label: "Melbourne HQ",
-      address: "88 Wellness Boulevard, Melbourne VIC 3000",
-      phone: "(03) 9123 4567"
+      label: "VIC · Melbourne",
+      address: "Melbourne, Victoria",
+      phone: "0452 403 608"
     },
     {
       city: "Sydney",
-      label: "Sydney Office",
-      address: "42 Harmony Street, Sydney NSW 2000",
-      phone: "(02) 9234 5678"
+      label: "NSW · Sydney",
+      address: "Sydney, New South Wales",
+      phone: "0452 634 723"
     }
   ],
   intakeCta: {
@@ -384,16 +475,19 @@ export const contactPage = {
     subtitle: "Find quick answers to typical NDIS service queries.",
     items: [
       {
-        question: "How do I start my NDIS plan with Spedcare?",
-        answer: "Starting is simple. Contact our team through the form above or call our Melbourne branch. We will assign a dedicated support coordinator to walk you through our intake process and align our services with your NDIS plan goals."
+        question: "What is the NDIS?",
+        answer:
+          "The National Disability Insurance Scheme (NDIS) is the new way of providing support to Australians with disability, and their families and carers. NDIS will provide Australians under the age of 65 who have a permanent and significant disability with the support they need, including access to mainstream and community services, informal supports, and reasonable and necessary funded supports related to their disability."
       },
       {
-        question: "Do you offer in-home support in regional areas?",
-        answer: "Yes, while our main branches are in Melbourne and Sydney, we have a network of qualified healthcare professionals providing in-home support across various regional centers in Victoria and New South Wales."
+        question: "What is the NDIA?",
+        answer:
+          "The National Disability Insurance Agency (NDIA) is an independent statutory agency responsible for implementing the NDIS in every state and territory. The NDIA works closely with relevant Commonwealth and Victorian government departments to facilitate the transition to the NDIS."
       },
       {
-        question: "Is Spedcare a registered NDIS provider?",
-        answer: "Absolutely. We are fully registered with the NDIS Quality and Safeguards Commission. Our registration number is 4050087654, ensuring we meet all national standards for safety and quality."
+        question: "Who is Speed Care Services?",
+        answer:
+          "We are an NDIS provider that specialized in providing personalised Holistic In-Home care across Sydney and Melbourne."
       }
     ]
   }
@@ -485,7 +579,7 @@ export const intakePage = {
   },
   errors: {
     summaryTitle: "There is a problem with the form",
-    fallback: "We could not send your intake form right now. Please try again or call us on 1800-SPEDCARE."
+    fallback: "We could not send your intake form right now. Please try again or call us on 0452 634 723 (NSW) or 0452 403 608 (VIC)."
   }
 } as const;
 

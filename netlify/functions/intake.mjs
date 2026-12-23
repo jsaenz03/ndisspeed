@@ -1,5 +1,6 @@
-const DEFAULT_OWNER_EMAIL = 'info@spedcare.com.au';
-const DEFAULT_FROM_EMAIL = 'Spedcare Services <onboarding@resend.dev>';
+const DEFAULT_OWNER_EMAIL = 'info@speedcareservices.com.au';
+const DEFAULT_FROM_EMAIL = 'Speed Care Services <onboarding@resend.dev>';
+const CONTACT_FALLBACK = 'Please try again or call us on 0452 634 723 (NSW) or 0452 403 608 (VIC).';
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -223,13 +224,13 @@ export const buildIntakeEmailHtml = (data, submittedAt = new Date()) => {
         <td align="center">
           <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:640px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;border-collapse:separate;">
             <tr>
-              <td style="background-color:#00296b;border-bottom:4px solid #ffd500;padding:24px 28px;">
-                <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#ffd500;">Spedcare Services</p>
-                <h1 style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:1.3;color:#ffffff;">New Participant Intake Form</h1>
+              <td colspan="2" style="background-color:#00296b;border-bottom:4px solid #ffd500;padding:24px 28px;">
+                <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#ffd500;">Speed Care Services</p>
+                <h1 style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:30px;font-weight:700;color:#ffffff;">New Participant Intake Form</h1>
               </td>
             </tr>
             <tr>
-              <td style="padding:20px 28px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#334155;">
+              <td colspan="2" style="padding:20px 28px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#334155;">
                 <p style="margin:0;">A new intake form was submitted on ${escapeHtml(
                   submittedLabel
                 )} (Melbourne time). Reply to this email to contact <strong>${escapeHtml(
@@ -242,7 +243,7 @@ export const buildIntakeEmailHtml = (data, submittedAt = new Date()) => {
             ${sectionRows}
             <tr>
               <td colspan="2" style="padding:20px 28px 26px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#64748b;">
-                Submitted via the Spedcare Services website intake form.
+                Submitted via the Speed Care Services website intake form.
               </td>
             </tr>
           </table>
@@ -255,7 +256,7 @@ export const buildIntakeEmailHtml = (data, submittedAt = new Date()) => {
 
 export const buildIntakeEmailText = (data, submittedAt = new Date()) => {
   const lines = [
-    'Spedcare Services — New Participant Intake Form',
+    'Speed Care Services — New Participant Intake Form',
     `Submitted: ${formatMelbourneTime(submittedAt)} (Melbourne time)`,
     `Reply directly to this email to contact ${data.firstName} ${data.surname} (${data.email}).`,
     ''
@@ -269,7 +270,7 @@ export const buildIntakeEmailText = (data, submittedAt = new Date()) => {
     lines.push('');
   });
 
-  lines.push('Submitted via the Spedcare Services website intake form.');
+  lines.push('Submitted via the Speed Care Services website intake form.');
   return lines.join('\n');
 };
 
@@ -311,7 +312,7 @@ export const handler = async (event = {}) => {
   const apiKey = (process.env.RESEND_API_KEY || '').trim();
   if (!apiKey) {
     console.error('Intake form: RESEND_API_KEY is not configured.');
-    return respond(500, { error: 'Email service is not configured. Please call us on 1800-SPEDCARE.' });
+    return respond(500, { error: `Email service is not configured. ${CONTACT_FALLBACK}` });
   }
 
   const ownerEmail = (process.env.INTAKE_OWNER_EMAIL || DEFAULT_OWNER_EMAIL).trim();
@@ -346,7 +347,7 @@ export const handler = async (event = {}) => {
       }
       console.error('Intake form: Resend request failed', response.status, detail.slice(0, 500));
       return respond(502, {
-        error: 'We could not send your intake form right now. Please try again or call us on 1800-SPEDCARE.'
+        error: `We could not send your intake form right now. ${CONTACT_FALLBACK}`
       });
     }
 
@@ -361,7 +362,7 @@ export const handler = async (event = {}) => {
   } catch (error) {
     console.error('Intake form: Resend request error', error);
     return respond(502, {
-      error: 'We could not send your intake form right now. Please try again or call us on 1800-SPEDCARE.'
+      error: `We could not send your intake form right now. ${CONTACT_FALLBACK}`
     });
   }
 };

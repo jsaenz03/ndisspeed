@@ -436,8 +436,8 @@ export const ContactPage: React.FC = () => {
                 <h3 className="mb-4 font-semibold text-slate-900">Registration Details</h3>
                 <dl className="space-y-3 text-sm">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <dt className="text-slate-600">Provider Number:</dt>
-                    <dd className="font-semibold tabular-nums text-primary">{siteConfig.registration.providerNumber}</dd>
+                    <dt className="text-slate-600">ACN:</dt>
+                    <dd className="font-semibold tabular-nums text-primary">{siteConfig.registration.acn}</dd>
                   </div>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     <dt className="text-slate-600">ABN:</dt>
