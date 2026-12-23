@@ -451,6 +451,10 @@ export const contactPage = {
     privacyNote: "Your information is handled securely according to our Privacy Policy.",
     submitButton: "Submit Inquiry"
   },
+  errors: {
+    fallback:
+      "We could not send your message right now. Please try again or call us on 0452 634 723 (NSW) or 0452 403 608 (VIC)."
+  },
   locations: [
     {
       city: "Melbourne",

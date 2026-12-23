@@ -10,7 +10,8 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "validate": "tsc --noEmit",
     "check:content": "node scripts/check-content.mjs",
-    "check:intake": "node scripts/check-intake.mjs"
+    "check:intake": "node scripts/check-intake.mjs",
+    "check:contact": "node scripts/check-contact.mjs"
   },
   "dependencies": {
     "react": "^18.2.0",

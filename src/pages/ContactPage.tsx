@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { contactPage, siteConfig } from '../data/mockData';
 
 interface FormData {
+  company: string;
   name: string;
   email: string;
   phone: string;
@@ -10,9 +11,13 @@ interface FormData {
   message: string;
 }
 
-type FormErrors = Partial<Record<keyof FormData, string>>;
+type ContactField = Exclude<keyof FormData, 'company'>;
+type FormErrors = Partial<Record<ContactField, string>>;
+
+const contactFields: readonly ContactField[] = ['name', 'email', 'phone', 'subject', 'message'];
 
 const initialFormData: FormData = {
+  company: '',
   name: '',
   email: '',
   phone: '',
@@ -20,7 +25,7 @@ const initialFormData: FormData = {
   message: ''
 };
 
-const fieldLabels: Record<keyof FormData, string> = {
+const fieldLabels: Record<ContactField, string> = {
   name: contactPage.form.fields.name.label,
   email: contactPage.form.fields.email.label,
   phone: contactPage.form.fields.phone.label,
@@ -28,7 +33,7 @@ const fieldLabels: Record<keyof FormData, string> = {
   message: contactPage.form.fields.message.label
 };
 
-const validateField = (name: keyof FormData, value: string): string => {
+const validateField = (name: ContactField, value: string): string => {
   switch (name) {
     case 'name':
       if (!value.trim()) return 'Please enter your full name.';
@@ -42,6 +47,11 @@ const validateField = (name: keyof FormData, value: string): string => {
       if (!value.trim()) return 'Please enter your phone number.';
       if (value.replace(/\D/g, '').length < 8) return 'Please enter a valid phone number (at least 8 digits).';
       return '';
+    case 'subject':
+      if (!(contactPage.form.fields.subject.options as readonly string[]).includes(value.trim())) {
+        return 'Please select a valid subject.';
+      }
+      return '';
     case 'message':
       if (!value.trim()) return 'Please tell us how we can help.';
       return '';
@@ -52,7 +62,7 @@ const validateField = (name: keyof FormData, value: string): string => {
 
 const validateForm = (data: FormData): FormErrors => {
   const nextErrors: FormErrors = {};
-  (Object.keys(data) as Array<keyof FormData>).forEach((key) => {
+  contactFields.forEach((key) => {
     const error = validateField(key, data[key]);
     if (error) nextErrors[key] = error;
   });
@@ -70,14 +80,20 @@ export const ContactPage: React.FC = () => {
   const [attemptedSubmit, setAttemptedSubmit] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
+  const serverErrorRef = useRef<HTMLDivElement>(null);
 
-  const errorKeys = (Object.keys(errors) as Array<keyof FormData>).filter((key) => errors[key]);
+  const errorKeys = contactFields.filter((key) => errors[key]);
 
   useEffect(() => {
     if (submitted) successRef.current?.focus();
   }, [submitted]);
+
+  useEffect(() => {
+    if (serverError) serverErrorRef.current?.focus();
+  }, [serverError]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -85,6 +101,7 @@ export const ContactPage: React.FC = () => {
     const { name, value } = e.target;
     const key = name as keyof FormData;
     setFormData((prev) => ({ ...prev, [key]: value }));
+    if (key === 'company') return;
     setErrors((prev) => {
       if (!prev[key]) return prev;
       const next = { ...prev };
@@ -100,6 +117,7 @@ export const ContactPage: React.FC = () => {
   ) => {
     const { name, value } = e.target;
     const key = name as keyof FormData;
+    if (key === 'company') return;
     const error = validateField(key, value);
     setErrors((prev) => {
       const next = { ...prev };
@@ -112,6 +130,7 @@ export const ContactPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setAttemptedSubmit(true);
+    setServerError(null);
     const nextErrors = validateForm(formData);
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
@@ -122,18 +141,61 @@ export const ContactPage: React.FC = () => {
     setErrors({});
     setSubmitting(true);
 
-    // Front-end demo submission — wire this to a real form endpoint before launch.
-    await new Promise((resolve) => setTimeout(resolve, 900));
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      let result: { ok?: boolean; error?: string; fields?: Record<string, string> } | null = null;
+      try {
+        result = (await response.json()) as {
+          ok?: boolean;
+          error?: string;
+          fields?: Record<string, string>;
+        };
+      } catch {
+        result = null;
+      }
 
-    setSubmitting(false);
-    setSubmitted(true);
-    setFormData(initialFormData);
+      if (!response.ok || result?.ok !== true) {
+        if (response.status === 422 && result?.fields) {
+          const nextFieldErrors: FormErrors = {};
+          contactFields.forEach((key) => {
+            const message = result?.fields?.[key];
+            if (message) nextFieldErrors[key] = message;
+          });
+          if (Object.keys(nextFieldErrors).length > 0) {
+            setErrors(nextFieldErrors);
+            window.requestAnimationFrame(() => summaryRef.current?.focus());
+            return;
+          }
+        }
+        throw new Error(result?.error || contactPage.errors.fallback);
+      }
+
+      setSubmitted(true);
+      setAttemptedSubmit(false);
+      setFormData(initialFormData);
+    } catch (error) {
+      const isNetworkError =
+        error instanceof TypeError || (error instanceof Error && /failed to fetch|networkerror/i.test(error.message));
+      const message =
+        !isNetworkError && error instanceof Error && error.message
+          ? error.message
+          : contactPage.errors.fallback;
+      setServerError(message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setSubmitted(false);
     setAttemptedSubmit(false);
     setErrors({});
+    setServerError(null);
+    setFormData(initialFormData);
     window.requestAnimationFrame(() => {
       document.getElementById('name')?.focus();
     });
@@ -208,6 +270,20 @@ export const ContactPage: React.FC = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  {/* Honeypot field for spam reduction */}
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor="company">Company</label>
+                    <input
+                      id="company"
+                      name="company"
+                      type="text"
+                      value={formData.company}
+                      onChange={handleChange}
+                      tabIndex={-1}
+                      autoComplete="off"
+                    />
+                  </div>
+
                   {attemptedSubmit && errorKeys.length > 0 && (
                     <div
                       ref={summaryRef}
@@ -360,6 +436,22 @@ export const ContactPage: React.FC = () => {
                     <span className="material-symbols-outlined text-base text-slate-500" aria-hidden="true">info</span>
                     {contactPage.form.privacyNote}
                   </p>
+
+                  {serverError && (
+                    <div
+                      ref={serverErrorRef}
+                      tabIndex={-1}
+                      role="alert"
+                      className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-800"
+                    >
+                      <p className="flex items-start gap-2.5 text-base font-medium">
+                        <span className="material-symbols-outlined text-xl" aria-hidden="true">
+                          error
+                        </span>
+                        <span>{serverError}</span>
+                      </p>
+                    </div>
+                  )}
 
                   <button
                     type="submit"
