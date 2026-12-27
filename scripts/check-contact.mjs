@@ -10,7 +10,7 @@ const validPayload = {
   name: 'Jane Citizen',
   email: 'jane@example.com',
   phone: '0400 123 456',
-  subject: 'General Inquiry',
+  subject: 'General Enquiry',
   message: 'Hello,\nI would like to know more about your services.'
 };
 
@@ -83,7 +83,7 @@ try {
 
   // 5. Invalid submission does not call Resend.
   process.env.RESEND_API_KEY = 're_test_key';
-  const invalidSubmit = await handler(makeEvent({ name: '', email: 'nope', subject: 'General Inquiry' }));
+  const invalidSubmit = await handler(makeEvent({ name: '', email: 'nope', subject: 'General Enquiry' }));
   assert.equal(invalidSubmit.statusCode, 422);
   assert.equal(typeof JSON.parse(invalidSubmit.body).fields.email, 'string');
   assert.equal(calls.length, 0);
@@ -105,14 +105,14 @@ try {
   assert.deepEqual(sent.to, ['owner@example.com']);
   assert.equal(sent.from, 'Speed Care Contact <contact@example.com>');
   assert.equal(sent.reply_to, 'jane@example.com');
-  assert.match(sent.subject, /General Inquiry/);
+  assert.match(sent.subject, /General Enquiry/);
   assert.match(sent.subject, /Jane Citizen/);
 
   const expectedLabels = [
     'Full Name',
     'Email Address',
     'Phone Number',
-    'Inquiry Subject',
+    'Enquiry Subject',
     'Your Message'
   ];
   expectedLabels.forEach((label) => {

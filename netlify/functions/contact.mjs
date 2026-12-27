@@ -11,14 +11,14 @@ const ALLOWED_SUBJECTS = [
   'In-Home Support',
   'Community Nursing',
   'Daily Life Tasks',
-  'General Inquiry'
+  'General Enquiry'
 ];
 
 const FIELD_ROWS = [
   { key: 'name', label: 'Full Name' },
   { key: 'email', label: 'Email Address' },
   { key: 'phone', label: 'Phone Number' },
-  { key: 'subject', label: 'Inquiry Subject' },
+  { key: 'subject', label: 'Enquiry Subject' },
   { key: 'message', label: 'Your Message' }
 ];
 

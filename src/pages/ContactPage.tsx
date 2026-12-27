@@ -70,7 +70,7 @@ const validateForm = (data: FormData): FormErrors => {
 };
 
 const inputClass = (hasError: boolean): string =>
-  `w-full min-h-12 rounded-md border bg-white px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-500 transition-colors focus:border-primary focus:ring-4 focus:ring-primary/15 ${
+  `w-full min-h-12 min-w-0 rounded-md border bg-white px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-500 transition-colors focus:border-primary focus:ring-4 focus:ring-primary/15 ${
     hasError ? 'border-red-500' : 'border-slate-500'
   }`;
 
@@ -394,17 +394,25 @@ export const ContactPage: React.FC = () => {
                       <label htmlFor="subject" className="block text-sm font-medium text-slate-700">
                         {contactPage.form.fields.subject.label}
                       </label>
-                      <select
-                        id="subject"
-                        name="subject"
-                        value={formData.subject}
-                        onChange={handleChange}
-                        className={inputClass(false)}
-                      >
-                        {contactPage.form.fields.subject.options.map((option) => (
-                          <option key={option} value={option}>{option}</option>
-                        ))}
-                      </select>
+                      <div className="relative">
+                        <select
+                          id="subject"
+                          name="subject"
+                          value={formData.subject}
+                          onChange={handleChange}
+                          className={`${inputClass(false)} appearance-none pr-11`}
+                        >
+                          {contactPage.form.fields.subject.options.map((option) => (
+                            <option key={option} value={option}>{option}</option>
+                          ))}
+                        </select>
+                        <span
+                          className="material-symbols-outlined pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xl text-slate-500"
+                          aria-hidden="true"
+                        >
+                          expand_more
+                        </span>
+                      </div>
                     </div>
                   </div>
 

@@ -165,7 +165,7 @@ export const aboutPage = {
     title: "We Care at Speed.",
     paragraphs: [
       "We are an NDIS provider that is committed to deliver holistic care to people with disability and empower them to be more independent in achieving their life goals. Together we collaborate to work as one for better outcomes.",
-      "We are an NDIS provider that specialized in providing personalised Holistic In-Home care across Sydney and Melbourne."
+      "We are an NDIS provider that specialised in providing personalised Holistic In-Home care across Sydney and Melbourne."
     ],
     quote: "Together we collaborate to work as one for better outcomes.",
     image: {
@@ -445,11 +445,11 @@ export const contactPage = {
       name: { label: "Full Name", placeholder: "John Doe", required: true },
       email: { label: "Email Address", placeholder: "john@example.com", required: true },
       phone: { label: "Phone Number", placeholder: "0400 000 000", required: true },
-      subject: { label: "Inquiry Subject", options: ["NDIS Support Coordination", "In-Home Support", "Community Nursing", "Daily Life Tasks", "General Inquiry"] },
+      subject: { label: "Enquiry Subject", options: ["NDIS Support Coordination", "In-Home Support", "Community Nursing", "Daily Life Tasks", "General Enquiry"] },
       message: { label: "Your Message", placeholder: "How can we help you today?", required: true, rows: 5 }
     },
     privacyNote: "Your information is handled securely according to our Privacy Policy.",
-    submitButton: "Submit Inquiry"
+    submitButton: "Submit Enquiry"
   },
   errors: {
     fallback:
@@ -491,7 +491,7 @@ export const contactPage = {
       {
         question: "Who is Speed Care Services?",
         answer:
-          "We are an NDIS provider that specialized in providing personalised Holistic In-Home care across Sydney and Melbourne."
+          "We are an NDIS provider that specialised in providing personalised Holistic In-Home care across Sydney and Melbourne."
       }
     ]
   }

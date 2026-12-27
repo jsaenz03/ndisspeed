@@ -112,7 +112,7 @@ const validateForm = (data: IntakeFormData): IntakeErrors => {
 };
 
 const inputClass = (hasError: boolean): string =>
-  `min-h-12 w-full rounded-md border bg-white px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-500 transition-colors focus:border-primary focus:ring-4 focus:ring-primary/15 ${
+  `min-h-12 w-full min-w-0 rounded-md border bg-white px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-500 transition-colors focus:border-primary focus:ring-4 focus:ring-primary/15 ${
     hasError ? 'border-red-500' : 'border-slate-500'
   }`;
 
@@ -148,7 +148,7 @@ const FieldShell: React.FC<FieldShellProps> = ({
   className = '',
   children
 }) => (
-  <div className={`space-y-1.5 ${className}`}>
+  <div className={`min-w-0 space-y-1.5 ${className}`}>
     <label htmlFor={id} className="block text-sm font-medium text-slate-700">
       {label}
       {required && (
@@ -701,20 +701,28 @@ export const IntakeFormPage: React.FC = () => {
                         id="participantRelationship"
                         label={sections.support.fields.participantRelationship.label}
                       >
-                        <select
-                          id="participantRelationship"
-                          name="participantRelationship"
-                          value={formData.participantRelationship}
-                          onChange={handleInputChange}
-                          className={`${inputClass(false)} pr-9`}
-                        >
-                          <option value="">{sections.support.fields.participantRelationship.placeholder}</option>
-                          {sections.support.fields.participantRelationship.options.map((option) => (
-                            <option key={option} value={option}>
-                              {option}
-                            </option>
-                          ))}
-                        </select>
+                        <div className="relative">
+                          <select
+                            id="participantRelationship"
+                            name="participantRelationship"
+                            value={formData.participantRelationship}
+                            onChange={handleInputChange}
+                            className={`${inputClass(false)} appearance-none pr-11`}
+                          >
+                            <option value="">{sections.support.fields.participantRelationship.placeholder}</option>
+                            {sections.support.fields.participantRelationship.options.map((option) => (
+                              <option key={option} value={option}>
+                                {option}
+                              </option>
+                            ))}
+                          </select>
+                          <span
+                            className="material-symbols-outlined pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xl text-slate-500"
+                            aria-hidden="true"
+                          >
+                            expand_more
+                          </span>
+                        </div>
                       </FieldShell>
                       <FieldShell id="supportName" label={sections.support.fields.supportName.label}>
                         <input
