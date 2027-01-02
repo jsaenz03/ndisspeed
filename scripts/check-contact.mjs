@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {
+  buildContactConfirmationHtml,
+  buildContactConfirmationText,
   buildContactEmailHtml,
   buildContactEmailText,
   handler,
@@ -88,7 +90,7 @@ try {
   assert.equal(typeof JSON.parse(invalidSubmit.body).fields.email, 'string');
   assert.equal(calls.length, 0);
 
-  // 6. Successful submission sends a formatted HTML email through Resend.
+  // 6. Successful submission sends the owner notification plus an enquirer confirmation.
   process.env.INTAKE_OWNER_EMAIL = 'owner@example.com';
   process.env.INTAKE_FROM_EMAIL = 'Speed Care Contact <contact@example.com>';
   mockFetch(() => new Response(JSON.stringify({ id: 'email_123' }), { status: 200 }));
@@ -96,8 +98,9 @@ try {
   const ok = await handler(makeEvent(validPayload));
   assert.equal(ok.statusCode, 200);
   assert.equal(JSON.parse(ok.body).id, 'email_123');
-  assert.equal(calls.length, 1);
+  assert.equal(calls.length, 2);
   assert.equal(calls[0].url, 'https://api.resend.com/emails');
+  assert.equal(calls[1].url, 'https://api.resend.com/emails');
   assert.equal(calls[0].init.method, 'POST');
   assert.equal(calls[0].init.headers.Authorization, 'Bearer re_test_key');
 
@@ -123,7 +126,18 @@ try {
   assert.ok(sent.html.includes('New Contact Form Enquiry'), 'HTML email should include heading');
   assert.match(sent.text, /Your Message: Hello,\nI would like to know more/);
 
-  // 7. User input is escaped in the HTML email.
+  const confirmation = JSON.parse(calls[1].init.body);
+  assert.deepEqual(confirmation.to, ['jane@example.com']);
+  assert.equal(confirmation.from, 'Speed Care Contact <contact@example.com>');
+  assert.equal(confirmation.reply_to, 'owner@example.com');
+  assert.match(confirmation.subject, /received your enquiry/i);
+  assert.ok(confirmation.html.includes("We've received your enquiry"), 'confirmation should include heading');
+  assert.ok(confirmation.html.includes('What happens next'), 'confirmation should include next steps');
+  assert.ok(confirmation.html.includes('one business day'), 'confirmation should promise one business day');
+  assert.ok(confirmation.html.includes('0450 780 215'), 'confirmation should include the phone number');
+  assert.match(confirmation.text, /one business day/);
+
+  // 7. User input is escaped in both HTML emails.
   mockFetch(() => new Response(JSON.stringify({ id: 'email_456' }), { status: 200 }));
   const hostile = await handler(
     makeEvent({
@@ -140,17 +154,36 @@ try {
   assert.ok(hostileEmail.html.includes('&lt;img src=x onerror=alert(1)&gt;'));
   assert.ok(!hostileEmail.html.includes('<script>alert'));
   assert.ok(!hostileEmail.html.includes('<img src=x'));
+  const hostileConfirmation = JSON.parse(calls[1].init.body);
+  assert.ok(hostileConfirmation.html.includes('&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;'));
+  assert.ok(!hostileConfirmation.html.includes('<script>alert'));
 
-  // 8. Resend failures return a friendly error.
+  // 8. A failed confirmation email does not fail an already-received submission.
+  mockFetch((url, init) => {
+    const body = JSON.parse(init.body);
+    if (Array.isArray(body.to) && body.to[0] === 'owner@example.com') {
+      return new Response(JSON.stringify({ id: 'email_owner' }), { status: 200 });
+    }
+    return new Response('Bounced', { status: 403 });
+  });
+  const partial = await handler(makeEvent(validPayload));
+  assert.equal(partial.statusCode, 200);
+  assert.equal(JSON.parse(partial.body).id, 'email_owner');
+  assert.equal(calls.length, 2);
+
+  // 9. Resend failures return a friendly error.
   mockFetch(() => new Response('Rejected', { status: 422 }));
   const failed = await handler(makeEvent(validPayload));
   assert.equal(failed.statusCode, 502);
   assert.match(JSON.parse(failed.body).error, /could not send/i);
+  assert.equal(calls.length, 1);
 
-  // 9. Pure builders are deterministic for a fixed date.
+  // 10. Pure builders are deterministic for a fixed date.
   const fixedDate = new Date('2026-12-22T00:00:00Z');
   assert.match(buildContactEmailHtml(validPayload, fixedDate), /New Contact Form Enquiry/);
   assert.match(buildContactEmailText(validPayload, fixedDate), /Speed Care Services/);
+  assert.match(buildContactConfirmationHtml(validPayload, fixedDate), /received your enquiry/);
+  assert.match(buildContactConfirmationText(validPayload, fixedDate), /one business day/);
 
   console.log('OK: contact form handler validation, Resend payload, HTML escaping and error paths verified.');
 } finally {

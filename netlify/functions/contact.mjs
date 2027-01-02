@@ -1,6 +1,6 @@
-const DEFAULT_OWNER_EMAIL = 'info@speedcareservices.com.au';
+const DEFAULT_OWNER_EMAIL = 'comms@speedcareservices.com.au';
 const DEFAULT_FROM_EMAIL = 'Speed Care Services <onboarding@resend.dev>';
-const CONTACT_FALLBACK = 'Please try again or call us on 0452 634 723 (NSW) or 0452 403 608 (VIC).';
+const CONTACT_FALLBACK = 'Please try again or call us on 0450 780 215.';
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_BODY_LENGTH = 50000;
@@ -190,6 +190,76 @@ export const buildContactEmailText = (data, submittedAt = new Date()) => {
   return lines.join('\n');
 };
 
+export const buildContactConfirmationHtml = (data, submittedAt = new Date()) => {
+  const submittedLabel = formatMelbourneTime(submittedAt);
+
+  return `<!DOCTYPE html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>We've received your enquiry</title>
+  </head>
+  <body style="margin:0;padding:0;background-color:#f6f6f8;">
+    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#f6f6f8;padding:24px 12px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:640px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;border-collapse:separate;">
+            <tr>
+              <td colspan="2" style="background-color:#00296b;border-bottom:4px solid #ffd500;padding:24px 28px;">
+                <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#ffd500;">Speed Care Services</p>
+                <h1 style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:30px;font-weight:700;color:#ffffff;">We've received your enquiry</h1>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2" style="padding:20px 28px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#334155;">
+                <p style="margin:0;">Hi <strong>${escapeHtml(data.name)}</strong>,</p>
+                <p style="margin:12px 0 0;">Thank you for contacting Speed Care Services. We received your enquiry about <strong>${escapeHtml(
+    data.subject
+  )}</strong> on ${escapeHtml(submittedLabel)} (Melbourne time).</p>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2" style="padding:20px 28px 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:#00509d;">What happens next</td>
+            </tr>
+            <tr>
+              <td colspan="2" style="padding:0 28px 8px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#334155;">
+                <p style="margin:0;">1. Our team will review your message and get back to you within one business day.</p>
+                <p style="margin:8px 0 0;">2. If your matter is urgent, please call us on <a href="tel:0450780215" style="color:#00509d;">0450 780 215</a>.</p>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2" style="padding:20px 28px 26px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#64748b;">
+                This is an automated confirmation. You can reply to this email to add more information to your enquiry.
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
+};
+
+export const buildContactConfirmationText = (data, submittedAt = new Date()) => {
+  const lines = [
+    "Speed Care Services — We've received your enquiry",
+    '',
+    `Hi ${data.name},`,
+    '',
+    `Thank you for contacting Speed Care Services. We received your enquiry about ${
+      data.subject
+    } on ${formatMelbourneTime(submittedAt)} (Melbourne time).`,
+    '',
+    'What happens next:',
+    '1. Our team will review your message and get back to you within one business day.',
+    '2. If your matter is urgent, please call us on 0450 780 215.',
+    '',
+    'You can reply to this email to add more information to your enquiry.'
+  ];
+  return lines.join('\n');
+};
+
 export const handler = async (event = {}) => {
   const method = String(event.httpMethod || '').toUpperCase();
   if (method !== 'POST') {
@@ -272,6 +342,41 @@ export const handler = async (event = {}) => {
       result = await response.json();
     } catch {
       result = {};
+    }
+
+    // Best-effort acknowledgement to the enquirer; a failed confirmation
+    // must not fail an already-received submission.
+    try {
+      const confirmation = await fetch(RESEND_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [data.email],
+          reply_to: ownerEmail,
+          subject: "We've received your enquiry — Speed Care Services",
+          html: buildContactConfirmationHtml(data, submittedAt),
+          text: buildContactConfirmationText(data, submittedAt)
+        })
+      });
+      if (!confirmation.ok) {
+        let detail = '';
+        try {
+          detail = await confirmation.text();
+        } catch {
+          detail = '';
+        }
+        console.error(
+          'Contact form: confirmation email failed',
+          confirmation.status,
+          detail.slice(0, 500)
+        );
+      }
+    } catch (confirmationError) {
+      console.error('Contact form: confirmation email error', confirmationError);
     }
 
     return respond(200, { ok: true, id: result?.id ?? null });
