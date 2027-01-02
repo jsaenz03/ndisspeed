@@ -1,11 +1,38 @@
-import React from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { homePage, siteConfig } from '../data/mockData';
+import { homePage, servicesPage, siteConfig } from '../data/mockData';
 
 const revealDelay = (index: number): React.CSSProperties =>
   ({ '--reveal-delay': `${Math.min(index, 5) * 70}ms` }) as React.CSSProperties;
 
 export const HomePage: React.FC = () => {
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const [canScroll, setCanScroll] = useState({ prev: false, next: true });
+
+  const updateScrollState = useCallback(() => {
+    const el = carouselRef.current;
+    if (!el) return;
+    setCanScroll({
+      prev: el.scrollLeft > 0,
+      next: el.scrollLeft < el.scrollWidth - el.clientWidth - 1
+    });
+  }, []);
+
+  useEffect(() => {
+    updateScrollState();
+    window.addEventListener('resize', updateScrollState);
+    return () => window.removeEventListener('resize', updateScrollState);
+  }, [updateScrollState]);
+
+  const scrollServices = (direction: 1 | -1) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>('[data-carousel-card]');
+    const step = (card?.offsetWidth ?? 320) + 20; // 20px = gap-5
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollBy({ left: direction * step, behavior: reducedMotion ? 'auto' : 'smooth' });
+  };
+
   return (
     <div className="bg-background-light">
       {/* Hero Section */}
@@ -122,35 +149,73 @@ export const HomePage: React.FC = () => {
                 {homePage.services.title}
               </h2>
             </div>
-            <Link
-              to="/services"
-              className="group inline-flex min-h-11 items-center gap-1.5 self-start text-base font-semibold text-primary md:self-auto"
+            <div
+              className="flex items-center gap-3 self-start sm:gap-4 md:self-auto"
               data-reveal
               style={revealDelay(1)}
             >
-              {homePage.services.cta}
-              <span
-                className="material-symbols-outlined text-xl motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
-                aria-hidden="true"
+              <Link
+                to="/services"
+                className="group inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-primary"
               >
-                arrow_forward
-              </span>
-            </Link>
+                {homePage.services.cta}
+                <span
+                  className="material-symbols-outlined text-xl motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                >
+                  arrow_forward
+                </span>
+              </Link>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => scrollServices(-1)}
+                  disabled={!canScroll.prev}
+                  aria-label="Scroll services backward"
+                  className="grid size-11 place-items-center rounded-full border border-slate-300 bg-white text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white disabled:pointer-events-none disabled:opacity-40"
+                >
+                  <span className="material-symbols-outlined text-2xl" aria-hidden="true">chevron_left</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollServices(1)}
+                  disabled={!canScroll.next}
+                  aria-label="Scroll services forward"
+                  className="grid size-11 place-items-center rounded-full border border-slate-300 bg-white text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white disabled:pointer-events-none disabled:opacity-40"
+                >
+                  <span className="material-symbols-outlined text-2xl" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+            </div>
           </div>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {homePage.services.items.map((service, index) => (
-              <div
+          <div
+            ref={carouselRef}
+            role="region"
+            aria-label="All NDIS services"
+            tabIndex={0}
+            onScroll={updateScrollState}
+            data-reveal
+            style={revealDelay(2)}
+            className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {servicesPage.servicesGrid.services.map((service) => (
+              <article
                 key={service.title}
-                className="rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-primary/40 hover:shadow-md sm:p-7"
-                data-reveal
-                style={revealDelay(index)}
+                data-carousel-card
+                className="flex w-[min(80vw,320px)] shrink-0 snap-start flex-col rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-primary/40 hover:shadow-md sm:p-7"
               >
-                <div className="mb-4 grid size-11 place-items-center rounded-lg bg-primary/10 text-primary">
+                <div
+                  className={`mb-4 grid size-11 place-items-center rounded-lg ${
+                    service.color === 'accent'
+                      ? 'bg-primary-deep text-accent-gold'
+                      : 'bg-primary/10 text-primary'
+                  }`}
+                >
                   <span className="material-symbols-outlined text-2xl" aria-hidden="true">{service.icon}</span>
                 </div>
                 <h3 className="mb-2.5 text-fluid-card font-semibold text-slate-900">{service.title}</h3>
                 <p className="text-base leading-relaxed text-slate-600">{service.description}</p>
-              </div>
+              </article>
             ))}
           </div>
         </div>

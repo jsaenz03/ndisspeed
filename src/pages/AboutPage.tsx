@@ -16,10 +16,10 @@ export const AboutPage: React.FC = () => {
         <img
           src={aboutPage.hero.image.src}
           alt={aboutPage.hero.image.alt}
-          width={1600}
-          height={547}
+          width={1000}
+          height={667}
           decoding="async"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-[78%_center] md:object-center"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_30%]"
         />
         <div
           className="absolute inset-0 -z-10 bg-gradient-to-b from-primary-deep/85 via-slate-950/70 to-primary-deep/90"

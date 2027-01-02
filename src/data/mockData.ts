@@ -3,29 +3,29 @@
 
 export const siteConfig = {
   name: "Speed Care Services",
-  tagline: "We Care at Speed.",
+  tagline: "Caring with purpose. Supporting with heart.",
   description:
     "We are an NDIS provider that is committed to deliver holistic care to people with disability and empower them to be more independent in achieving their life goals. Together we collaborate to work as one for better outcomes.",
   contact: {
-    phone: "0452 634 723",
-    phoneHref: "tel:0452634723",
-    email: "info@speedcareservices.com.au",
-    emailHref: "mailto:info@speedcareservices.com.au",
+    phone: "0450 780 215",
+    phoneHref: "tel:0450780215",
+    email: "comms@speedcareservices.com.au",
+    emailHref: "mailto:comms@speedcareservices.com.au",
     facebook: "https://www.facebook.com/profile.php?id=100088193144078",
     coverage: "Melbourne & Sydney",
     address: "Melbourne & Sydney",
     addressLines: ["Melbourne & Sydney", "24/7"],
     phones: [
-      { state: "NSW", city: "Sydney", display: "0452 634 723", href: "tel:0452634723" },
-      { state: "VIC", city: "Melbourne", display: "0452 403 608", href: "tel:0452403608" }
+      { state: "NSW", city: "Sydney", display: "0450 780 215", href: "tel:0450780215" },
+      { state: "VIC", city: "Melbourne", display: "0450 780 215", href: "tel:0450780215" }
     ],
     melbourne: {
       address: "Melbourne VIC",
-      phone: "0452 403 608"
+      phone: "0450 780 215"
     },
     sydney: {
       address: "Sydney NSW",
-      phone: "0452 634 723"
+      phone: "0450 780 215"
     },
     hours: "24/7"
   },
@@ -53,7 +53,7 @@ export const homePage = {
     badge: "Registered NDIS Provider",
     headline: "Welcome To Speed Care Services",
     subheadline:
-      "We Care at Speed. We are an NDIS provider that is committed to deliver holistic care to people with disability and empower them to be more independent in achieving their life goals. Together we collaborate to work as one for better outcomes.",
+      "Caring with purpose. Supporting with heart. We are an NDIS provider that is committed to deliver holistic care to people with disability and empower them to be more independent in achieving their life goals. Together we collaborate to work as one for better outcomes.",
     ctaPrimary: "Start Intake Form",
     ctaSecondary: "Explore Services",
     image: {
@@ -100,29 +100,7 @@ export const homePage = {
   services: {
     title: "Professional NDIS Services",
     subtitle: "Our Expertise",
-    cta: "View All Services",
-    items: [
-      {
-        title: "Assist Life Stage Transition",
-        description: "Coordination of supports, daily planning and budgeting, mentoring and decision making, and assistance with accommodation and tenancy obligations.",
-        icon: "account_tree"
-      },
-      {
-        title: "Community Nursing",
-        description: "Hospital discharge supports, care plan and medication management, continence, heart and lung, and head-to-toe assessments.",
-        icon: "health_and_safety"
-      },
-      {
-        title: "Daily Living Life Skills",
-        description: "Personal hygiene, health teaching, household management, accessing public transport and communicating with your support network.",
-        icon: "home"
-      },
-      {
-        title: "Participate Community",
-        description: "Attending courses, clubs and social groups, holidays and day trips, concerts and camps, and building skills to get out and about.",
-        icon: "groups"
-      }
-    ]
+    cta: "View All Services"
   },
   mission: {
     title: "Our Mission",
@@ -137,13 +115,13 @@ export const homePage = {
     title: "Our Vision",
     content:
       "Our commitment is to provide every individual with disability the utmost care and personalised support services to successfully achieve their life goals.",
-    quote: "We Care at Speed."
+    quote: "Caring with purpose. Supporting with heart."
   },
   cta: {
     headline: "Share Your Cares. Inspire Others.",
     subheadline: "Join our movement to make the world a better place.",
     primary: "Get Started Now",
-    secondary: "Call 0452 634 723"
+    secondary: "Call 0450 780 215"
   }
 } as const;
 
@@ -156,13 +134,13 @@ export const aboutPage = {
     ctaHref: "#team",
     breadcrumb: { home: "Home", current: "About Us" },
     image: {
-      src: "/images/photo-muslim2.jpg",
-      alt: "A family sharing time together at home"
+      src: "/images/about-bg.jpg",
+      alt: "A smiling child in a wheelchair walking outdoors with two support workers"
     }
   },
   story: {
     tag: "Our Story",
-    title: "We Care at Speed.",
+    title: "Caring with purpose. Supporting with heart.",
     paragraphs: [
       "We are an NDIS provider that is committed to deliver holistic care to people with disability and empower them to be more independent in achieving their life goals. Together we collaborate to work as one for better outcomes.",
       "We are an NDIS provider that specialised in providing personalised Holistic In-Home care across Sydney and Melbourne."
@@ -220,7 +198,7 @@ export const aboutPage = {
       },
       {
         name: "24/7 Availability",
-        role: "We Care at Speed.",
+        role: "Caring with purpose. Supporting with heart.",
         bio: "Our support is available 24/7, and together we collaborate to work as one for better outcomes.",
         image: {
           src: "/images/photo-muslim2.jpg",
@@ -253,6 +231,32 @@ export const servicesPage = {
     title: "Comprehensive Support Programs",
     subtitle: "We offer a wide range of NDIS supports designed to assist participants in every stage of their life journey.",
     services: [
+      {
+        title: "High Intensity Daily Personal Activities",
+        description: "Personalised support with daily care for people with complex health and disability needs, delivered by trained support workers who follow your individual care plan.",
+        icon: "monitor_heart",
+        features: [
+          "Assisting with PEG tube feeding and related care",
+          "Supporting complex bowel care and catheter care",
+          "Assisting with oral suctioning and respiratory care",
+          "Supporting safe transfers, repositioning and mobility",
+          "Assisting with showering, dressing, grooming and continence care"
+        ],
+        color: "primary"
+      },
+      {
+        title: "Supported Independent Living (SIL)",
+        description: "Helps everyday tasks at home. Support is tailored to your needs, preferences and goals, so you can build your independence and have more choice in how you live.",
+        icon: "home_work",
+        features: [
+          "Assisting with showering, dressing and other personal care",
+          "Helping with meal planning, cooking and grocery shopping",
+          "Supporting household tasks such as cleaning and laundry",
+          "Helping you build daily living skills and manage your routines",
+          "Providing overnight support based on your individual needs and support arrangements"
+        ],
+        color: "accent"
+      },
       {
         title: "Assist Life Stage Transition",
         description: "Support to coordinate services, plan daily life and build decision-making skills through life changes.",
@@ -428,8 +432,8 @@ export const servicesPage = {
     description: "Take the first step towards a more independent and fulfilling life. Our team is here to help you navigate your NDIS plan.",
     primary: "Start Intake Form",
     secondary: "Find a Local Office",
-    phone: "0452 634 723",
-    email: "info@speedcareservices.com.au"
+    phone: "0450 780 215",
+    email: "comms@speedcareservices.com.au"
   }
 } as const;
 
@@ -453,20 +457,20 @@ export const contactPage = {
   },
   errors: {
     fallback:
-      "We could not send your message right now. Please try again or call us on 0452 634 723 (NSW) or 0452 403 608 (VIC)."
+      "We could not send your message right now. Please try again or call us on 0450 780 215."
   },
   locations: [
     {
       city: "Melbourne",
       label: "VIC · Melbourne",
       address: "Melbourne, Victoria",
-      phone: "0452 403 608"
+      phone: "0450 780 215"
     },
     {
       city: "Sydney",
       label: "NSW · Sydney",
       address: "Sydney, New South Wales",
-      phone: "0452 634 723"
+      phone: "0450 780 215"
     }
   ],
   intakeCta: {
@@ -583,7 +587,7 @@ export const intakePage = {
   },
   errors: {
     summaryTitle: "There is a problem with the form",
-    fallback: "We could not send your intake form right now. Please try again or call us on 0452 634 723 (NSW) or 0452 403 608 (VIC)."
+    fallback: "We could not send your intake form right now. Please try again or call us on 0450 780 215."
   }
 } as const;
 
